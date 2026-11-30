@@ -1,0 +1,72 @@
+// Yönetim paneli için PHP API istemcisi (public/api).
+const BASE = "/api";
+
+export class ApiError extends Error {
+  constructor(status, body) {
+    super(body?.message || `Sunucu hatası (HTTP ${status})`);
+    this.status = status;
+    this.code = body?.error;
+    this.details = body;
+  }
+}
+
+const parse = (text) => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+};
+
+async function request(path, { method = "GET", body, csrfToken, headers = {} } = {}) {
+  const init = {
+    method,
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { Accept: "application/json", ...headers },
+  };
+  if (csrfToken) init.headers["X-CSRF-Token"] = csrfToken;
+  if (body instanceof FormData) {
+    init.body = body;
+  } else if (body !== undefined) {
+    init.headers["Content-Type"] = "application/json";
+    init.body = JSON.stringify(body);
+  }
+
+  const response = await fetch(BASE + path, init);
+  const text = await response.text();
+  const data = text ? parse(text) : null;
+  if (!response.ok) throw new ApiError(response.status, data);
+  return { data, etag: response.headers.get("ETag") };
+}
+
+export const api = {
+  session: async () => (await request("/session")).data,
+  login: async (password) => (await request("/login", { method: "POST", body: { password } })).data,
+  logout: (csrfToken) => request("/logout", { method: "POST", body: {}, csrfToken }),
+
+  // Sunucuda henüz yayınlanmış içerik yoksa { data: null } döner
+  getContent: async () => {
+    try {
+      return await request("/content");
+    } catch (error) {
+      if (error.status === 404) return { data: null, etag: null };
+      throw error;
+    }
+  },
+  saveContent: (content, { csrfToken, etag }) =>
+    request("/content", {
+      method: "POST",
+      body: content,
+      csrfToken,
+      headers: etag ? { "If-Match": etag } : {},
+    }),
+  history: async () => (await request("/content/history")).data.items,
+  restore: (id, csrfToken) => request("/content/restore", { method: "POST", body: { id }, csrfToken }),
+
+  uploadMedia: async (file, csrfToken) => {
+    const form = new FormData();
+    form.append("file", file);
+    return (await request("/media", { method: "POST", body: form, csrfToken })).data;
+  },
+};

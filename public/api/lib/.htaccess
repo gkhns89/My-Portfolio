@@ -1,0 +1,2 @@
+# Bu klasördeki PHP dosyaları yalnızca index.php tarafından yüklenir
+Require all denied

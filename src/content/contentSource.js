@@ -1,14 +1,21 @@
 // İçerik kaynağı.
-// Bugün içerik site.json olarak pakete gömülü. Yönetim paneli backend'i hazır olunca
-// .env'de VITE_CONTENT_URL tanımlanır ve içerik oradan çekilir; uzak kaynak hata
-// verirse ya da beklenmeyen bir sürüm dönerse gömülü içerik kullanılmaya devam eder.
-const SUPPORTED_VERSION = 1;
+// İçerik site.json olarak pakete gömülüdür. VITE_CONTENT_URL tanımlıysa (üretimde
+// /api/content — Natro'daki PHP API) yayınlanmış içerik oradan çekilir; sunucuda henüz
+// içerik yoksa (404), istek hata verirse ya da beklenmeyen bir sürüm dönerse gömülü
+// içerik kullanılmaya devam eder.
+export const SUPPORTED_VERSION = 1;
+
+export const remoteContentUrl = () => import.meta.env.VITE_CONTENT_URL || "";
 
 export async function loadRemoteContent() {
-  const url = import.meta.env.VITE_CONTENT_URL;
+  const url = remoteContentUrl();
   if (!url) return null;
   try {
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      cache: "no-cache",
+    });
+    if (response.status === 404) return null; // henüz yayınlanmamış: normal durum
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (data?.version !== SUPPORTED_VERSION) {

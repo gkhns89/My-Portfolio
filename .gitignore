@@ -12,6 +12,9 @@
 /public/quotes/
 /quotes-archive/
 
+# Yönetim paneli verisi (içerik, şifre hash'i, yüklemeler) — sunucuda web kökünün dışında
+/portfolio-data/
+
 # misc
 .DS_Store
 

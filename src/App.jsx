@@ -1,6 +1,6 @@
 import "./App.css";
 import "./index.css";
-import React, { useState, useEffect } from "react";
+import React, { Suspense, lazy, useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { toast, Slide, ToastContainer } from "react-toastify";
 
@@ -12,6 +12,9 @@ import Profile from "./Components/Profile";
 import Projects from "./Components/Projects";
 import Footer from "./Components/Footer";
 import { useContent } from "./content/ContentContext";
+
+// Yönetim paneli ayrı chunk: ziyaretçiler indirmez
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 // Ana sayfa component'i
 function HomePage({ darkMode, toggleDarkMode }) {
@@ -95,6 +98,16 @@ function App() {
           element={<HomePage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />}
         />
         
+        {/* Yönetim paneli */}
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={null}>
+              <AdminApp />
+            </Suspense>
+          }
+        />
+
         {/* 404 - Bulunamayan sayfalar için ana sayfaya yönlendir */}
         <Route path="*" element={<HomePage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />} />
       </Routes>

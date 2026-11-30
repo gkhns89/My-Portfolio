@@ -1,0 +1,110 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import AdminApp from "./AdminApp";
+import site from "../content/site.json";
+
+// Basit sahte API: yolları ve yöntemleri sırayla eşleştirir, gönderilen istekleri kaydeder
+const createServer = (handlers) => {
+  const calls = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url, init = {}) => {
+      const method = init.method ?? "GET";
+      calls.push({ url, method, headers: init.headers ?? {}, body: init.body });
+      const handler = handlers[`${method} ${url}`];
+      const [status, body, headers = {}] = handler ? handler(init) : [404, { error: "not_found" }];
+      return {
+        ok: status >= 200 && status < 300,
+        status,
+        headers: { get: (name) => headers[name] ?? null },
+        text: async () => (body === undefined ? "" : JSON.stringify(body)),
+      };
+    })
+  );
+  return calls;
+};
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const login = async () => {
+  fireEvent.change(await screen.findByLabelText("Şifre"), { target: { value: "dogru-sifre" } });
+  fireEvent.click(screen.getByRole("button", { name: "Giriş yap" }));
+};
+
+test("oturum yoksa giriş formu gösterilir ve hatalı şifre mesajı görünür", async () => {
+  createServer({
+    "GET /api/session": () => [200, { authenticated: false }],
+    "POST /api/login": () => [401, { error: "invalid_credentials", message: "Şifre hatalı." }],
+  });
+  render(<AdminApp />);
+  await login();
+  expect(await screen.findByRole("alert")).toHaveTextContent("Şifre hatalı.");
+});
+
+test("giriş sonrası içerik düzenlenip CSRF anahtarıyla yayınlanır", async () => {
+  const calls = createServer({
+    "GET /api/session": () => [200, { authenticated: false }],
+    "POST /api/login": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
+    "GET /api/content": () => [404, { error: "not_found" }],
+    "POST /api/content": () => [200, { saved: true, etag: '"yeni"' }],
+  });
+  render(<AdminApp />);
+  await login();
+
+  // Sunucuda içerik yokken sitedeki gömülü içerikle başlar
+  expect(await screen.findByText(/henüz yayınlanmış içerik yok/)).toBeInTheDocument();
+
+  const title = within(screen.getByRole("group", { name: "Başlık" }));
+  fireEvent.change(title.getByLabelText("Türkçe"), { target: { value: "Yeni başlık" } });
+  expect(screen.getByRole("status")).toHaveTextContent("Yayınlanmamış değişiklikler var.");
+
+  fireEvent.click(screen.getByRole("button", { name: "Yayınla" }));
+  expect(await screen.findByText("Tüm değişiklikler yayında.")).toBeInTheDocument();
+
+  const save = calls.find((call) => call.method === "POST" && call.url === "/api/content");
+  expect(save.headers["X-CSRF-Token"]).toBe("csrf-123");
+  expect(JSON.parse(save.body).hero.title).toEqual({ ...site.hero.title, tr: "Yeni başlık" });
+});
+
+test("zorunlu alan boşaltılınca hata gösterilir ve yayınlama kapanır", async () => {
+  createServer({
+    "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
+    "GET /api/content": () => [200, site, { ETag: '"v1"' }],
+  });
+  render(<AdminApp />);
+
+  const title = within(await screen.findByRole("group", { name: "Başlık" }));
+  fireEvent.change(title.getByLabelText("English"), { target: { value: "" } });
+
+  expect(title.getByText("Boş bırakılamaz.")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Yayınla" })).toBeDisabled();
+  expect(screen.getByRole("tab", { name: /Giriş/ })).toHaveTextContent("1");
+});
+
+test("listeye yeni proje eklenir ve sekme hatası gösterir", async () => {
+  createServer({
+    "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
+    "GET /api/content": () => [200, site, { ETag: '"v1"' }],
+  });
+  render(<AdminApp />);
+
+  fireEvent.click(await screen.findByRole("tab", { name: "Projeler" }));
+  fireEvent.click(screen.getByRole("button", { name: "+ Yeni ekle" }));
+
+  expect(screen.getByRole("heading", { level: 3, name: /Proje listesi/ })).toHaveTextContent(
+    `(${site.projects.items.length + 1})`
+  );
+  // Yeni projenin başlık ve adresleri boş → sekmede hata sayısı görünür, yayınlama kapalı
+  expect(screen.getByRole("tab", { name: /Projeler/ }).textContent).toMatch(/^Projeler\d+$/);
+  expect(screen.getByRole("button", { name: "Yayınla" })).toBeDisabled();
+});
+
+test("API'ye ulaşılamazsa açıklayıcı mesaj gösterilir", async () => {
+  createServer({
+    "GET /api/session": () => [500, { error: "php_version", message: "API PHP 8.0 veya üstü gerektirir" }],
+  });
+  render(<AdminApp />);
+  expect(await screen.findByRole("alert")).toHaveTextContent("API PHP 8.0 veya üstü gerektirir");
+});
