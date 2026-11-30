@@ -11,10 +11,10 @@ if (PHP_SAPI !== 'cli') {
     exit(1);
 }
 
-fwrite(STDOUT, 'Yönetici şifresi (en az 12 karakter): ');
+fwrite(STDOUT, 'Yönetici şifresi (en az 8 karakter): ');
 $password = rtrim((string) fgets(STDIN), "\r\n");
-if (mb_strlen($password) < 12) {
-    fwrite(STDERR, "Şifre en az 12 karakter olmalı.\n");
+if (mb_strlen($password) < 8) {
+    fwrite(STDERR, "Şifre en az 8 karakter olmalı.\n");
     exit(1);
 }
 

@@ -51,7 +51,7 @@ export const LABELS = {
   skills: "Yetenekler",
   projects: "Projeler",
   hire: "İletişim",
-  projectLinks: "Proje bağlantıları",
+  projectLinks: "Proje kartı link yazıları",
   site: "Site bağlantısı",
   footer: "Alt bilgi",
   mailTitle: "E-posta ipucu",
@@ -69,6 +69,13 @@ export const PATH_LABELS = {
   "/skills/items": "Yetenek listesi",
   "/projects/items": "Proje listesi",
   "/profile/facts": "Bilgi satırları",
+  // Proje kartındaki iki linkin yazısı (adresleri her projenin kendi alanlarında)
+  ...Object.fromEntries(
+    ["tr", "en"].flatMap((locale) => [
+      [`/ui/${locale}/projectLinks/github`, "GitHub linkinin yazısı (projenin GitHub adresine gider)"],
+      [`/ui/${locale}/projectLinks/site`, "Site linkinin yazısı (projenin site adresine gider)"],
+    ])
+  ),
 };
 
 export const labelFor = (name, node, path) =>

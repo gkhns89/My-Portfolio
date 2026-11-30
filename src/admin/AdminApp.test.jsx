@@ -108,3 +108,15 @@ test("API'ye ulaşılamazsa açıklayıcı mesaj gösterilir", async () => {
   render(<AdminApp />);
   expect(await screen.findByRole("alert")).toHaveTextContent("API PHP 8.0 veya üstü gerektirir");
 });
+
+test("proje kartı link yazıları nereye gittiklerini açıkça söyler", async () => {
+  createServer({
+    "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
+    "GET /api/content": () => [200, site, { ETag: '"v1"' }],
+  });
+  render(<AdminApp />);
+
+  fireEvent.click(await screen.findByRole("tab", { name: "Arayüz metinleri" }));
+  expect(screen.getAllByLabelText("Site linkinin yazısı (projenin site adresine gider)")).toHaveLength(2);
+  expect(screen.getAllByLabelText("GitHub linkinin yazısı (projenin GitHub adresine gider)")).toHaveLength(2);
+});
