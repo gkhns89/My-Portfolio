@@ -61,35 +61,13 @@ function client_key(): string
 {
     // Cloudflare arkasında gerçek istemci IP'si bu başlıkta. Başlık sahte olabilir; bu yüzden
     // istemci başına sınırın yanında toplam deneme sınırı da var.
-    $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-    return hash('sha256', (string) $ip);
+    return hash('sha256', client_ip());
 }
 
-/** Hatalı deneme listesini kilitli olarak okuyup günceller; $fn listeyi referansla alır. */
+/** Giriş denemeleri: bootstrap.php'deki genel sınırlayıcının giriş için kullanımı. */
 function with_login_attempts(callable $fn)
 {
-    $handle = fopen(ensure_dir(data_dir()) . '/login-attempts.json', 'c+');
-    if ($handle === false) {
-        throw new RuntimeException('Deneme kaydı açılamadı.');
-    }
-    flock($handle, LOCK_EX);
-    try {
-        $list = json_decode(stream_get_contents($handle) ?: '[]', true);
-        $now = time();
-        $list = array_values(array_filter(
-            is_array($list) ? $list : [],
-            fn ($a) => is_array($a) && $now - (int) ($a['t'] ?? 0) < LOGIN_WINDOW_SECONDS
-        ));
-        $result = $fn($list, $now);
-        ftruncate($handle, 0);
-        rewind($handle);
-        fwrite($handle, json_encode($list));
-        fflush($handle);
-        return $result;
-    } finally {
-        flock($handle, LOCK_UN);
-        fclose($handle);
-    }
+    return with_attempts('login-attempts.json', LOGIN_WINDOW_SECONDS, $fn);
 }
 
 function session_payload(): array

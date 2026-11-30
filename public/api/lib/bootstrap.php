@@ -120,3 +120,65 @@ function ini_bytes(string $value): int
         default: return $number;
     }
 }
+
+/**
+ * Deneme kaydı (ör. hatalı giriş, hatalı teklif kodu): dosyayı kilitli okuyup pencere dışındaki
+ * kayıtları atar ve $fn'e listeyi referansla verir. $fn listeyi değiştirebilir, dönüşü aynen döner.
+ */
+function with_attempts(string $file, int $windowSeconds, callable $fn)
+{
+    $handle = fopen(ensure_dir(data_dir()) . '/' . $file, 'c+');
+    if ($handle === false) {
+        throw new RuntimeException('Deneme kaydı açılamadı.');
+    }
+    flock($handle, LOCK_EX);
+    try {
+        $list = json_decode(stream_get_contents($handle) ?: '[]', true);
+        $now = time();
+        $list = array_values(array_filter(
+            is_array($list) ? $list : [],
+            fn ($a) => is_array($a) && $now - (int) ($a['t'] ?? 0) < $windowSeconds
+        ));
+        $result = $fn($list, $now);
+        ftruncate($handle, 0);
+        rewind($handle);
+        fwrite($handle, json_encode($list));
+        fflush($handle);
+        return $result;
+    } finally {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+    }
+}
+
+function client_ip(): string
+{
+    // Cloudflare arkasında gerçek istemci IP'si bu başlıkta (sahte olabilir; sınırlar buna göre)
+    return (string) ($_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown');
+}
+
+/** Şema dosyası: build'de api/<ad>, yerelde src altındaki kaynak. */
+function load_schema_file(string $name, string $srcPath): object
+{
+    foreach ([dirname(__DIR__) . '/' . $name, dirname(__DIR__, 3) . '/' . $srcPath] as $file) {
+        if (is_file($file)) {
+            return json_decode((string) file_get_contents($file), false, 512, JSON_THROW_ON_ERROR);
+        }
+    }
+    throw new RuntimeException($name . ' bulunamadı.');
+}
+
+/** Rastgele, tahmin edilemez kimlik (base62). */
+function random_token(int $length): string
+{
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    $out = '';
+    while (strlen($out) < $length) {
+        $byte = ord(random_bytes(1));
+        if ($byte < 248) { // 248 = 62*4: modulo sapması olmasın
+            $out .= $alphabet[$byte % 62];
+        }
+    }
+    return $out;
+}
+

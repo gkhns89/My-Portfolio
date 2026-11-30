@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import AdminApp from "./AdminApp";
 import site from "../content/site.json";
 
@@ -23,6 +24,16 @@ const createServer = (handlers) => {
   return calls;
 };
 
+// App.jsx'teki gibi /admin/* altında
+const renderAdmin = (path = "/admin") =>
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/admin/*" element={<AdminApp />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
@@ -38,7 +49,7 @@ test("oturum yoksa giriş formu gösterilir ve hatalı şifre mesajı görünür
     "GET /api/session": () => [200, { authenticated: false }],
     "POST /api/login": () => [401, { error: "invalid_credentials", message: "Şifre hatalı." }],
   });
-  render(<AdminApp />);
+  renderAdmin();
   await login();
   expect(await screen.findByRole("alert")).toHaveTextContent("Şifre hatalı.");
 });
@@ -50,7 +61,7 @@ test("giriş sonrası içerik düzenlenip CSRF anahtarıyla yayınlanır", async
     "GET /api/content": () => [404, { error: "not_found" }],
     "POST /api/content": () => [200, { saved: true, etag: '"yeni"' }],
   });
-  render(<AdminApp />);
+  renderAdmin();
   await login();
 
   // Sunucuda içerik yokken sitedeki gömülü içerikle başlar
@@ -73,7 +84,7 @@ test("zorunlu alan boşaltılınca hata gösterilir ve yayınlama kapanır", asy
     "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
     "GET /api/content": () => [200, site, { ETag: '"v1"' }],
   });
-  render(<AdminApp />);
+  renderAdmin();
 
   const title = within(await screen.findByRole("group", { name: "Başlık" }));
   fireEvent.change(title.getByLabelText("English"), { target: { value: "" } });
@@ -88,7 +99,7 @@ test("listeye yeni proje eklenir ve sekme hatası gösterir", async () => {
     "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
     "GET /api/content": () => [200, site, { ETag: '"v1"' }],
   });
-  render(<AdminApp />);
+  renderAdmin();
 
   fireEvent.click(await screen.findByRole("tab", { name: "Projeler" }));
   fireEvent.click(screen.getByRole("button", { name: "+ Yeni ekle" }));
@@ -105,7 +116,7 @@ test("API'ye ulaşılamazsa açıklayıcı mesaj gösterilir", async () => {
   createServer({
     "GET /api/session": () => [500, { error: "php_version", message: "API PHP 8.0 veya üstü gerektirir" }],
   });
-  render(<AdminApp />);
+  renderAdmin();
   expect(await screen.findByRole("alert")).toHaveTextContent("API PHP 8.0 veya üstü gerektirir");
 });
 
@@ -114,7 +125,7 @@ test("proje kartı link yazıları nereye gittiklerini açıkça söyler", async
     "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
     "GET /api/content": () => [200, site, { ETag: '"v1"' }],
   });
-  render(<AdminApp />);
+  renderAdmin();
 
   fireEvent.click(await screen.findByRole("tab", { name: "Arayüz metinleri" }));
   expect(screen.getAllByLabelText("Site linkinin yazısı (projenin site adresine gider)")).toHaveLength(2);
@@ -129,7 +140,7 @@ test("repodaki içerik yayındakinden farklıysa taslağa alınabilir", async ()
     "GET /api/content": () => [200, older, { ETag: '"v1"' }],
   });
   vi.spyOn(window, "confirm").mockReturnValue(true);
-  render(<AdminApp />);
+  renderAdmin();
 
   fireEvent.click(await screen.findByRole("button", { name: "Repodaki sürümü taslağa al" }));
   expect(screen.getByRole("status")).toHaveTextContent("Yayınlanmamış değişiklikler var.");
@@ -144,7 +155,7 @@ test("yayındaki içerik repodakiyle aynıysa taslağa alma bölümü görünmez
     "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
     "GET /api/content": () => [200, site, { ETag: '"v1"' }],
   });
-  render(<AdminApp />);
+  renderAdmin();
   await screen.findByRole("tab", { name: "Giriş" });
   expect(screen.queryByRole("button", { name: "Repodaki sürümü taslağa al" })).not.toBeInTheDocument();
 });

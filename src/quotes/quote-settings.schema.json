@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gokhan.codes/quote-settings.schema.json",
+  "title": "Teklif varsayılanları",
+  "description": "Yeni teklifler bu metinlerle dolu başlar; bildirim ayarları.",
+  "type": "object",
+  "required": ["validityDays", "currency"],
+  "additionalProperties": false,
+  "properties": {
+    "numberPrefix": { "type": "string", "maxLength": 20, "pattern": "^[A-Za-z0-9-]*$" },
+    "validityDays": { "type": "integer", "minimum": 1, "maximum": 365 },
+    "currency": { "enum": ["TRY", "USD", "EUR"] },
+    "vatNote": { "type": "string", "maxLength": 300 },
+    "provider": { "$ref": "#/$defs/provider" },
+    "payment": { "$ref": "#/$defs/lines" },
+    "warranty": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/section" } },
+    "warrantyNote": { "type": "string", "maxLength": 5000 },
+    "terms": { "$ref": "#/$defs/lines" },
+    "whyUs": { "$ref": "#/$defs/lines" },
+    "notifyEmail": { "$ref": "#/$defs/email", "description": "Görüntülenme/kabul bildirimlerinin gideceği adres (boşsa gönderilmez)." },
+    "mailFrom": { "$ref": "#/$defs/email", "description": "Gönderen adres; alan adınıza ait olmalı (ör. noreply@gokhan.codes)." }
+  },
+  "$defs": {
+    "email": { "type": "string", "maxLength": 200, "pattern": "^$|^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+    "url": { "type": "string", "maxLength": 300, "pattern": "^$|^https?://" },
+    "lines": { "type": "array", "maxItems": 50, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+    "section": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "items": { "$ref": "#/$defs/lines" }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 200 },
+        "email": { "$ref": "#/$defs/email" },
+        "web": { "$ref": "#/$defs/url" },
+        "phone": { "type": "string", "maxLength": 50 }
+      }
+    }
+  }
+}

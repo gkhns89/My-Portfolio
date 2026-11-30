@@ -1,7 +1,14 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { NavLink, Route, Routes } from "react-router-dom";
 import { api } from "./api";
 import ContentEditor from "./ContentEditor";
 import LoginForm from "./LoginForm";
+import QuotesAdmin from "./quotes/QuotesAdmin";
+
+const navLink = ({ isActive }) =>
+  `rounded-md px-3 py-1.5 text-sm font-semibold ${
+    isActive ? "bg-brand-deep text-white" : "text-brand-deep hover:bg-brand-mist dark:text-brand-sky dark:hover:bg-brand-panel"
+  }`;
 
 // /admin — ziyaretçiler bu dosyayı indirmez (App.jsx'te lazy yüklenir)
 export default function AdminApp() {
@@ -47,7 +54,7 @@ export default function AdminApp() {
   return (
     <div className="min-h-screen bg-brand-paper text-[#1F2937] dark:bg-brand-night dark:text-[#e5e7eb]">
       <header className="border-b border-brand-slate/30 bg-white dark:bg-brand-abyss">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" className="h-8 w-8" aria-hidden="true">
               <path
@@ -57,6 +64,16 @@ export default function AdminApp() {
               <polygon fill="#82a1aa" points="1124.046 1173.129 609.642 1173.129 893.395 651.922 1124.042 651.922 1124.046 1173.129" />
             </svg>
             <span className="font-semibold">Yönetim Paneli</span>
+            {session.status === "in" && (
+              <nav aria-label="Bölümler" className="ml-2 flex gap-1">
+                <NavLink to="/admin" end className={navLink}>
+                  Site içeriği
+                </NavLink>
+                <NavLink to="/admin/teklifler" className={navLink}>
+                  Teklifler
+                </NavLink>
+              </nav>
+            )}
           </div>
           <nav className="flex items-center gap-4 text-sm">
             {/* Tam sayfa yükleme: site güncel içerikle açılsın */}
@@ -86,7 +103,16 @@ export default function AdminApp() {
         {session.status === "out" && (
           <LoginForm onLogin={(result) => setSession({ status: "in", csrfToken: result.csrfToken })} />
         )}
-        {session.status === "in" && <ContentEditor csrfToken={session.csrfToken} onUnauthorized={signedOut} />}
+        {session.status === "in" && (
+          <Routes>
+            <Route index element={<ContentEditor csrfToken={session.csrfToken} onUnauthorized={signedOut} />} />
+            <Route
+              path="teklifler/*"
+              element={<QuotesAdmin csrfToken={session.csrfToken} onUnauthorized={signedOut} />}
+            />
+            <Route path="*" element={<p>Sayfa bulunamadı.</p>} />
+          </Routes>
+        )}
       </main>
     </div>
   );

@@ -69,4 +69,18 @@ export const api = {
     form.append("file", file);
     return (await request("/media", { method: "POST", body: form, csrfToken })).data;
   },
+
+  // Teklifler (public/api/lib/quotes.php)
+  quotes: async () => (await request("/quotes")).data.items,
+  createQuote: async (csrfToken) => (await request("/quotes", { method: "POST", body: {}, csrfToken })).data,
+  getQuote: async (id) => (await request(`/quotes/${id}`)).data.quote,
+  saveQuote: async (id, data, csrfToken) =>
+    (await request(`/quotes/${id}`, { method: "POST", body: data, csrfToken })).data.quote,
+  newQuoteCode: async (id, csrfToken) =>
+    (await request(`/quotes/${id}/code`, { method: "POST", body: {}, csrfToken })).data.code,
+  deleteQuote: (id, csrfToken) => request(`/quotes/${id}/delete`, { method: "POST", body: {}, csrfToken }),
+  quoteSettings: async () => (await request("/quotes/settings")).data.settings,
+  saveQuoteSettings: async (settings, csrfToken) =>
+    (await request("/quotes/settings", { method: "POST", body: settings, csrfToken })).data.settings,
+  testQuoteMail: (csrfToken) => request("/quotes/test-mail", { method: "POST", body: {}, csrfToken }),
 };

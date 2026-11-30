@@ -3,15 +3,19 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { readFileSync } from "node:fs";
 
-// PHP API sunucuda içeriği bu şemayla doğrular; tek kaynak src/content'teki dosya
+// PHP API sunucuda bu şemalarla doğrular; tek kaynak src altındaki dosyalar
+const API_FILES = {
+  "api/content.schema.json": "src/content/content.schema.json",
+  "api/quote.schema.json": "src/quotes/quote.schema.json",
+  "api/quote-settings.schema.json": "src/quotes/quote-settings.schema.json",
+  "api/quote-defaults.json": "src/quotes/quote-defaults.json",
+};
 const emitContentSchema = () => ({
-  name: "emit-content-schema",
+  name: "emit-api-schemas",
   generateBundle() {
-    this.emitFile({
-      type: "asset",
-      fileName: "api/content.schema.json",
-      source: readFileSync("src/content/content.schema.json", "utf8"),
-    });
+    for (const [fileName, src] of Object.entries(API_FILES)) {
+      this.emitFile({ type: "asset", fileName, source: readFileSync(src, "utf8") });
+    }
   },
 });
 

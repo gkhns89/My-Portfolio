@@ -29,16 +29,7 @@ function etag_hash(string $header): ?string
 
 function load_schema(): object
 {
-    $candidates = [
-        dirname(__DIR__) . '/content.schema.json',                 // build: api/content.schema.json
-        dirname(__DIR__, 3) . '/src/content/content.schema.json',  // yerel geliştirme
-    ];
-    foreach ($candidates as $file) {
-        if (is_file($file)) {
-            return json_decode((string) file_get_contents($file), false, 512, JSON_THROW_ON_ERROR);
-        }
-    }
-    throw new RuntimeException('content.schema.json bulunamadı.');
+    return load_schema_file('content.schema.json', 'src/content/content.schema.json');
 }
 
 function validate_content($data): void

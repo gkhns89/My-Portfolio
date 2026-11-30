@@ -15,6 +15,8 @@ import { useContent } from "./content/ContentContext";
 
 // Yönetim paneli ayrı chunk: ziyaretçiler indirmez
 const AdminApp = lazy(() => import("./admin/AdminApp"));
+// Müşteri teklif sayfası (gizli link + kod)
+const QuotePage = lazy(() => import("./quotes/QuotePage"));
 
 // Ana sayfa component'i
 function HomePage({ darkMode, toggleDarkMode }) {
@@ -100,10 +102,20 @@ function App() {
         
         {/* Yönetim paneli */}
         <Route
-          path="/admin"
+          path="/admin/*"
           element={
             <Suspense fallback={null}>
               <AdminApp />
+            </Suspense>
+          }
+        />
+
+        {/* Teklif (müşteri) */}
+        <Route
+          path="/teklif/:token"
+          element={
+            <Suspense fallback={null}>
+              <QuotePage />
             </Suspense>
           }
         />

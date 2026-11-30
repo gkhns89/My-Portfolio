@@ -8,6 +8,7 @@ require __DIR__ . '/SchemaValidator.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/content.php';
 require __DIR__ . '/media.php';
+require __DIR__ . '/quotes.php';
 
 send_security_headers();
 
@@ -24,6 +25,30 @@ try {
             fail(405, 'method_not_allowed', 'Bu yöntem desteklenmiyor.', [], ['Allow' => 'GET']);
         }
         handle_media($media[1]);
+    }
+
+    // Teklifler: kimlik içeren yollar (sıra önemli — özel adlar kimlik desenine uymaz)
+    $patterns = [
+        '#^/quotes$#' => ['GET' => 'handle_quotes_list', 'POST' => 'handle_quote_create'],
+        '#^/quotes/settings$#' => ['GET' => 'handle_quote_settings_get', 'POST' => 'handle_quote_settings_save'],
+        '#^/quotes/test-mail$#' => ['POST' => 'handle_quote_test_mail'],
+        '#^/quotes/(q_[a-f0-9]{12})$#' => ['GET' => 'handle_quote_get', 'POST' => 'handle_quote_update'],
+        '#^/quotes/(q_[a-f0-9]{12})/code$#' => ['POST' => 'handle_quote_new_code'],
+        '#^/quotes/(q_[a-f0-9]{12})/delete$#' => ['POST' => 'handle_quote_delete'],
+        '#^/q/([A-Za-z0-9]{22})$#' => ['GET' => 'handle_quote_view'],
+        '#^/q/([A-Za-z0-9]{22})/unlock$#' => ['POST' => 'handle_quote_unlock'],
+        '#^/q/([A-Za-z0-9]{22})/accept$#' => ['POST' => 'handle_quote_accept'],
+    ];
+    foreach ($patterns as $pattern => $handlers) {
+        if (preg_match($pattern, $route, $args) === 1) {
+            if (!isset($handlers[$method])) {
+                fail(405, 'method_not_allowed', 'Bu yöntem desteklenmiyor.', [], ['Allow' => implode(', ', array_keys($handlers))]);
+            }
+            ($handlers[$method])(...array_slice($args, 1));
+        }
+    }
+    if (preg_match('#^/(quotes|q)(/|$)#', $route) === 1) {
+        fail(404, 'not_found', 'Bulunamadı.');
     }
 
     $routes = [

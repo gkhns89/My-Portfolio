@@ -1,7 +1,7 @@
 <?php
 // content.schema.json'un kullandığı JSON Schema alt kümesini doğrular
 // ($ref, type, const, enum, required, properties, additionalProperties, items,
-//  minItems/maxItems, uniqueItems, minLength/maxLength, pattern, format: email).
+//  minItems/maxItems, uniqueItems, minLength/maxLength, pattern, minimum/maximum, format: email).
 // Şemaya yeni bir anahtar kelime eklenirse burada da desteklenmeli; desteklenmeyen
 // $ref biçimleri hata fırlatır, sessizce geçilmez.
 declare(strict_types=1);
@@ -90,6 +90,15 @@ final class SchemaValidator
             }
             if (($s->format ?? null) === 'email' && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
                 $this->add($path, 'format', 'Geçerli bir e-posta adresi olmalı.');
+            }
+        }
+
+        if (is_int($value) || is_float($value)) {
+            if (isset($s->minimum) && $value < $s->minimum) {
+                $this->add($path, 'minimum', "En az {$s->minimum} olmalı.");
+            }
+            if (isset($s->maximum) && $value > $s->maximum) {
+                $this->add($path, 'maximum', "En fazla {$s->maximum} olabilir.");
             }
         }
 

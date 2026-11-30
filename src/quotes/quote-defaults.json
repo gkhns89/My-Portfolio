@@ -1,0 +1,56 @@
+{
+  "numberPrefix": "GC",
+  "validityDays": 15,
+  "currency": "TRY",
+  "vatNote": "Fiyatlara KDV dahil değildir.",
+  "provider": {
+    "name": "Gökhan Şişman – G.Codes",
+    "email": "dev@gokhan.codes",
+    "web": "https://gokhan.codes",
+    "phone": ""
+  },
+  "payment": [
+    "**Ödeme Yöntemi:** Banka havalesi veya EFT",
+    "**Kurulum / proje ödemesi:** %50 peşin, %50 teslimde",
+    "**Aylık ödeme:** Her ayın ilk haftasında tahsil edilir"
+  ],
+  "warranty": [
+    {
+      "title": "Teslim Sonrası Garanti",
+      "items": [
+        "Teslim sonrası 30 gün ücretsiz teknik destek",
+        "Kurulum kaynaklı tüm hataların ücretsiz düzeltilmesi",
+        "İlk ayda sınırsız küçük düzenleme",
+        "E-posta ve telefon üzerinden hızlı destek"
+      ]
+    },
+    {
+      "title": "Aylık Destek Planı Garantileri",
+      "items": [
+        "Güncellemelerden kaynaklanan sorunların ücretsiz çözümü",
+        "Güvenlik ihlallerine karşı proaktif koruma",
+        "4 saat içinde teknik destek yanıtı",
+        "Acil durumlarda öncelikli müdahale",
+        "Aylık performans raporu"
+      ]
+    }
+  ],
+  "warrantyNote": "**Kapsam dışı:** E-ticaret modülü, ödeme entegrasyonu, özel yazılım geliştirme, karmaşık özelleştirmeler ve 3. parti hizmet ücretleri (eklenti lisansları vb.).",
+  "terms": [
+    "**İçerik sorumluluğu:** Sayfalarda kullanılacak metin ve görseller müşteri tarafından sağlanır",
+    "**Domain sahipliği:** Domain müşteri adına tescil edilir",
+    "**İptal koşulları:** Aylık plan 1 ay önceden bildirimle iptal edilebilir",
+    "**Fiyat güncellemesi:** Destek planı fiyatları yılda bir kez güncellenebilir"
+  ],
+  "whyUs": [
+    "**Hız:** Belirlenen sürelere uygun teslimat",
+    "**İletişim:** Net ve sürekli iletişim, anlaşılır raporlama",
+    "**Güvenilirlik:** Erişilebilir teknik destek",
+    "**Kalite:** Modern standartlara uygun, temiz kod yapısı",
+    "**Sürdürülebilirlik:** Uzun vadeli site sağlığı ve büyüme odaklı yaklaşım",
+    "**Mobil öncelik:** Mobil cihazlarda kusursuz görünüm",
+    "**Eğitim:** Kapsamlı yönetim paneli eğitimi"
+  ],
+  "notifyEmail": "dev@gokhan.codes",
+  "mailFrom": ""
+}

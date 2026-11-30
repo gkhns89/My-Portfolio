@@ -2,5 +2,6 @@
 User-agent: *
 Disallow: /admin
 Disallow: /api/
+Disallow: /teklif/
 
 Sitemap: https://gokhan.codes/sitemap.xml
