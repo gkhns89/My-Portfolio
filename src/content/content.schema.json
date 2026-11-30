@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gokhan.codes/content.schema.json",
+  "title": "Portfolyo site içeriği",
+  "description": "Sitedeki tüm metin, link ve görsel referansları. Yönetim paneli bu belgeyi okuyup yazar; formlar bu şemadan üretilebilir.",
+  "type": "object",
+  "required": ["version", "defaultLocale", "locales", "site", "ui", "hero", "skills", "profile", "projects", "footer"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1, "description": "Şema sürümü; yapı değişirse artırılır." },
+    "defaultLocale": { "$ref": "#/$defs/locale" },
+    "locales": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/locale" },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "site": {
+      "type": "object",
+      "required": ["name", "email", "links"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "title": "Ad soyad" },
+        "email": { "type": "string", "format": "email", "title": "İletişim e-postası" },
+        "links": {
+          "type": "object",
+          "required": ["github", "linkedin", "blog"],
+          "additionalProperties": false,
+          "properties": {
+            "github": { "$ref": "#/$defs/url", "title": "GitHub" },
+            "linkedin": { "$ref": "#/$defs/url", "title": "LinkedIn" },
+            "blog": { "$ref": "#/$defs/url", "title": "Blog" }
+          }
+        }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "title": "Arayüz etiketleri (dil başına)",
+      "required": ["tr", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "tr": { "$ref": "#/$defs/uiStrings" },
+        "en": { "$ref": "#/$defs/uiStrings" }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "required": ["title", "intro", "hireButton"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/localized" },
+        "intro": { "$ref": "#/$defs/localized" },
+        "hireButton": { "$ref": "#/$defs/localized" }
+      }
+    },
+    "skills": {
+      "type": "object",
+      "required": ["title", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/localized" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "title": { "$ref": "#/$defs/localized" },
+              "description": { "$ref": "#/$defs/localized" }
+            }
+          }
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "required": ["title", "detailsTitle", "aboutTitle", "facts", "about"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/localized" },
+        "detailsTitle": { "$ref": "#/$defs/localized" },
+        "aboutTitle": { "$ref": "#/$defs/localized" },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "label": { "$ref": "#/$defs/localized" },
+              "value": { "$ref": "#/$defs/localized" }
+            }
+          }
+        },
+        "about": { "$ref": "#/$defs/localized" }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "required": ["title", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/localized" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "title", "description", "image", "tags", "githubUrl", "siteUrl"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "title": { "$ref": "#/$defs/localized" },
+              "description": { "$ref": "#/$defs/localized" },
+              "image": { "$ref": "#/$defs/url", "title": "Görsel (/images/... veya tam URL)" },
+              "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+              "githubUrl": { "$ref": "#/$defs/url" },
+              "siteUrl": { "$ref": "#/$defs/url" }
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/localized" }
+      }
+    }
+  },
+  "$defs": {
+    "locale": { "enum": ["tr", "en"] },
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9-]+$" },
+    "url": { "type": "string", "pattern": "^(https?://|/)" },
+    "localized": {
+      "type": "object",
+      "required": ["tr", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "tr": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "uiStrings": {
+      "type": "object",
+      "required": ["theme", "languageSwitch", "nav", "projectLinks", "footer", "welcomeToast"],
+      "additionalProperties": false,
+      "properties": {
+        "theme": {
+          "type": "object",
+          "required": ["switchToDark", "switchToLight"],
+          "additionalProperties": false,
+          "properties": {
+            "switchToDark": { "type": "string" },
+            "switchToLight": { "type": "string" }
+          }
+        },
+        "languageSwitch": {
+          "type": "object",
+          "required": ["label", "suffix"],
+          "additionalProperties": false,
+          "properties": {
+            "label": { "type": "string" },
+            "suffix": { "type": "string" }
+          }
+        },
+        "nav": {
+          "type": "object",
+          "required": ["skills", "projects", "hire"],
+          "additionalProperties": false,
+          "properties": {
+            "skills": { "type": "string" },
+            "projects": { "type": "string" },
+            "hire": { "type": "string" }
+          }
+        },
+        "projectLinks": {
+          "type": "object",
+          "required": ["github", "site"],
+          "additionalProperties": false,
+          "properties": {
+            "github": { "type": "string" },
+            "site": { "type": "string" }
+          }
+        },
+        "footer": {
+          "type": "object",
+          "required": ["mailTitle", "blog"],
+          "additionalProperties": false,
+          "properties": {
+            "mailTitle": { "type": "string" },
+            "blog": { "type": "string" }
+          }
+        },
+        "welcomeToast": { "type": "string" }
+      }
+    }
+  }
+}

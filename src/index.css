@@ -1,6 +1,42 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tema düğmesi <html> üzerindeki .dark sınıfıyla çalışır */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* G.codes marka paleti */
+@theme {
+  --color-brand: #1e87b4; /* logo mavisi — büyük başlık, vurgu, kenarlık */
+  --color-brand-deep: #176f95; /* buton zemini, küçük metin (beyazla 5.6:1) */
+  --color-brand-ink: #155f80; /* hover, koyu vurgu */
+  --color-brand-sky: #7cc4e3; /* koyu temada vurgu metni */
+  --color-brand-ice: #d6ecf5; /* koyu temada birincil buton zemini */
+  --color-brand-mist: #e4f1f7; /* açık mavi zemin (logo dairesi, blob) */
+  --color-brand-slate: #82a1aa; /* logo gri-mavisi */
+  --color-brand-charcoal: #616363; /* logo yazı grisi */
+  --color-brand-paper: #f4f4f4; /* açık bölüm zemini */
+  --color-brand-panel: #2a3033; /* koyu temada ikincil yüzey */
+  --color-brand-night: #1b2023; /* koyu tema sayfa zemini */
+  --color-brand-abyss: #131719; /* koyu tema footer zemini */
+
+  --animate-floating: floating 3s ease-in-out infinite alternate;
+
+  @keyframes floating {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(8px);
+    }
+  }
+}
+
+/* Tailwind 4 butonlarda varsayılan imleci kaldırdı; v3 davranışını koru */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 body {
   margin: 0;
@@ -12,4 +48,10 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+
+/* react-toastify ilerleme çubuğu marka renginde */
+:root {
+  --toastify-color-progress-dark: #1e87b4;
+  --toastify-color-progress-light: #1e87b4;
 }

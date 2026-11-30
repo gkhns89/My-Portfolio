@@ -1,34 +1,32 @@
-import React, { useContext, useEffect } from "react";
-import { LanguageContext } from "../Contexts/LnContext";
-import { contentData } from "../Sources/Data/LnData";
-import myPic from "../Sources/Images/myPic.jpg";
+import React from "react";
+import { useContent } from "../content/ContentContext";
+import HeroArt from "./HeroArt";
 
 const Hero = () => {
-  const { languagePreference } = useContext(LanguageContext);
-  useEffect(() => {}, [languagePreference]);
-  const heroData = contentData[languagePreference.toLowerCase()].hero;
+  const { content, t } = useContent();
+  const { site, hero } = content;
   return (
     <div id="hero" className="mt-20">
-      <p className="flex items-center justify-center text-xl font-medium text-[#4338CA] dark:text-[#B7AAFF] before:bg-[#3730A3] dark:before:bg-[#B7AAFF] before:h-[1px] before:flex-1 after:h-[1px] after:flex-[6] after:max-[640px]:bg-[#3730A3] dark:after:max-[640px]:bg-[#B7AAFF] after:max-[640px]:flex-[1] after:max-[640px]:duration-1000 after:duration-1000">
-        <span className="bg-none mx-4">Gökhan Şişman</span>
+      <p className="flex items-center justify-center text-xl font-medium text-brand-deep dark:text-brand-sky before:bg-brand-deep dark:before:bg-brand-sky before:h-[1px] before:flex-1 after:h-[1px] after:flex-[6] after:max-[640px]:bg-brand-deep dark:after:max-[640px]:bg-brand-sky after:max-[640px]:flex-[1] after:max-[640px]:duration-1000 after:duration-1000">
+        <span className="bg-none mx-4">{site.name}</span>
       </p>
       <div className="flex justify-between gap-8 max-[1024px]:flex-col-reverse">
         <div>
-          <h1 className="py-10 px-0 text-7xl font-bold text-[#1F2937] dark:text-[#AEBCCF]">
-            {heroData.mTitle}
+          <h1 className="py-10 px-0 text-5xl sm:text-7xl font-bold text-[#1F2937] dark:text-[#AEBCCF]">
+            {t(hero.title)}
           </h1>
-          <p className="max-w-lg pb-10">{heroData.info}</p>
+          <p className="max-w-lg pb-10">{t(hero.intro)}</p>
           <div className="flex justify-start max-[640px]:flex-col gap-4 ">
             <a
-              className="flex justify-center items-center  max-h-[52px] max-[640px]:w-full min-w-[139px] py-[12px] px-[20px] border border-[#3730a3] dark:border-[#ffffff] hover:dark:border-[#767676]  rounded-md text-white dark:text-black hover:dark:text-white bg-[#3730a3] dark:bg-[#E1E1FF]  hover:bg-white hover:dark:bg-[#767676] hover:text-[#3730a3] duration-1000"
-              href="mailto:gokhansisman@outlook.com"
+              className="flex justify-center items-center  max-h-[52px] max-[640px]:w-full min-w-[139px] py-[12px] px-[20px] border border-brand-deep dark:border-[#ffffff] hover:dark:border-brand-deep  rounded-md text-white dark:text-black hover:dark:text-white bg-brand-deep dark:bg-brand-ice  hover:bg-white hover:dark:bg-brand-deep hover:text-brand-deep duration-1000"
+              href={`mailto:${site.email}`}
               rel="noreferrer"
             >
-              {heroData.hire}
+              {t(hero.hireButton)}
             </a>
             <a
-              className="flex items-center justify-center max-h-[52px] max-[640px]:w-full min-w-[139px] py-[12px] px-[20px] border border-[#3730a3] dark:border-[#E1E1FF]  rounded-md hover:text-white   hover:bg-[#3730a3]  hover:dark:bg-[#767676] bg-white dark:bg-[#383838] text-[#3730a3] dark:text-[#E1E1FF] duration-1000"
-              href="https://github.com/gkhns89"
+              className="flex items-center justify-center max-h-[52px] max-[640px]:w-full min-w-[139px] py-[12px] px-[20px] border border-brand-deep dark:border-brand-ice  rounded-md hover:text-white   hover:bg-brand-deep  hover:dark:bg-brand-deep bg-white dark:bg-brand-panel text-brand-deep dark:text-brand-ice duration-1000"
+              href={site.links.github}
               target="_blank"
               rel="noreferrer"
             >
@@ -50,8 +48,8 @@ const Hero = () => {
               GitHub
             </a>
             <a
-              className="flex items-center justify-center max-h-[52px] min-w-[139px] max-[640px]:w-full py-[12px] px-[20px] border border-[#3730a3] dark:border-[#E1E1FF] rounded-md hover:text-white   hover:bg-[#3730a3]  hover:dark:bg-[#767676] bg-white dark:bg-[#383838] text-[#3730a3] dark:text-[#E1E1FF] duration-1000"
-              href="https://www.linkedin.com/in/gokhansisman/"
+              className="flex items-center justify-center max-h-[52px] min-w-[139px] max-[640px]:w-full py-[12px] px-[20px] border border-brand-deep dark:border-brand-ice rounded-md hover:text-white   hover:bg-brand-deep  hover:dark:bg-brand-deep bg-white dark:bg-brand-panel text-brand-deep dark:text-brand-ice duration-1000"
+              href={site.links.linkedin}
               target="_blank"
               rel="noreferrer"
             >
@@ -67,12 +65,8 @@ const Hero = () => {
             </a>
           </div>
         </div>
-        <div className="w-[70%] drop-shadow-2xl ml-auto mr-0 mb-auto mt-10 md:mr-auto sm:mr-auto max-[640px]:mr-auto">
-          <img
-            className="  mb-4 rounded-3xl lg:m-auto md:m-auto"
-            src={myPic}
-            alt="Me"
-          ></img>
+        <div className="w-full max-w-[560px] shrink-0 mx-auto mt-10 lg:w-[45%] lg:mx-0 lg:mb-auto">
+          <HeroArt />
         </div>
       </div>
     </div>

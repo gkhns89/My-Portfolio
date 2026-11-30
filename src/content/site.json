@@ -1,0 +1,178 @@
+{
+  "$schema": "./content.schema.json",
+  "version": 1,
+  "defaultLocale": "tr",
+  "locales": ["tr", "en"],
+  "site": {
+    "name": "Gökhan Şişman",
+    "email": "gokhansisman@outlook.com",
+    "links": {
+      "github": "https://github.com/gkhns89",
+      "linkedin": "https://www.linkedin.com/in/gokhansisman/",
+      "blog": "/"
+    }
+  },
+  "ui": {
+    "tr": {
+      "theme": { "switchToDark": "GECE MODU", "switchToLight": "GÜNDÜZ MODU" },
+      "languageSwitch": { "label": "ENGLISH", "suffix": " TO SWITCH" },
+      "nav": { "skills": "Yetenekler", "projects": "Projeler", "hire": "E-Posta" },
+      "projectLinks": { "github": "GitHub", "site": "View Site" },
+      "footer": { "mailTitle": "Bana E-Posta Gönder!", "blog": "Personal Blog" },
+      "welcomeToast": "Sayfama Hoşgeldiniz!"
+    },
+    "en": {
+      "theme": { "switchToDark": "DARK MODE", "switchToLight": "LIGHT MODE" },
+      "languageSwitch": { "label": "TÜRKÇE", "suffix": "'YE GEÇ" },
+      "nav": { "skills": "Skills", "projects": "Projects", "hire": "Hire me" },
+      "projectLinks": { "github": "GitHub", "site": "View Site" },
+      "footer": { "mailTitle": "Send E-Mail to Me!", "blog": "Personal Blog" },
+      "welcomeToast": "Welcome to my page!"
+    }
+  },
+  "hero": {
+    "title": {
+      "tr": "Yaratıcı Düşünce Minimalist Düzen",
+      "en": "Creative thinker Minimalism lover"
+    },
+    "intro": {
+      "tr": "Merhaba, ben Gökhan. Full-Stack yazılımcı olmak için çalışıyorum. Eğer öğrenmeye hevesli, yeni meydan okumalara açık, yaratıcı birisini arıyorsanız, benimle iletişime geçebilirsiniz!",
+      "en": "Hi, I’m Gökhan. I’m a Full-Stack developer. If you are looking for a Developer who to craft solid and scalable frontend products with great user experiences. Let’s shake hands with me!"
+    },
+    "hireButton": { "tr": "E-Posta", "en": "Hire me" }
+  },
+  "skills": {
+    "title": { "tr": "Yetenekler", "en": "Skills" },
+    "items": [
+      {
+        "id": "javascript",
+        "title": { "tr": "Java Script", "en": "Java Script" },
+        "description": {
+          "tr": "JavaScript, HTML ve CSS ile birlikte World Wide Web'in temel teknolojilerinden biri olan bir programlama dilidir. Web sitelerinin %97'sinden fazlası, web sayfası hareketleri için istemci tarafı JavaScript kullanır ve kullanılan kod genellikle üçüncü taraf kitaplıkları içerir.",
+          "en": "JavaScript is a programming language that, along with HTML and CSS, is one of the core technologies of the World Wide Web. More than 97% of websites use client-side JavaScript for web page gestures, and the code used often includes third-party libraries."
+        }
+      },
+      {
+        "id": "react",
+        "title": { "tr": "React.JS", "en": "React.JS" },
+        "description": {
+          "tr": "React kullanıcı arayüzü oluşturmaya yarayan açık kaynak kodlu bir javascript kütüphanesidir. Facebook önderliğinde bir geliştirici grubu tarafından geliştirilmekte olan React, Model-View-Controller prensibine uygun olarak oluşturulmuştur.",
+          "en": "React is an open source javascript library for creating user interfaces. React, which is being developed by a developer group led by Facebook, was created in accordance with the Model-View-Controller principle."
+        }
+      },
+      {
+        "id": "nodejs",
+        "title": { "tr": "Node.JS", "en": "Node.JS" },
+        "description": {
+          "tr": "Node.js, açık kaynaklı, genelde sunucu tarafında çalışan ve ağ bağlantılı uygulamalar için geliştirilmiş bir çalıştırma ortamıdır. Node.js uygulamaları genelde istemci tarafı betik dili olan JavaScript kullanılarak geliştirilir.",
+          "en": "Node.js is an open source runtime environment for networked applications, typically server-side. Node.js applications are typically developed using JavaScript, a client-side scripting language."
+        }
+      }
+    ]
+  },
+  "profile": {
+    "title": { "tr": "Profil", "en": "Profile" },
+    "detailsTitle": { "tr": "Profil", "en": "Profile" },
+    "aboutTitle": { "tr": "Hakkımda", "en": "About Me" },
+    "facts": [
+      {
+        "id": "birthDate",
+        "label": { "tr": "Doğum Tarihi", "en": "Birth Date" },
+        "value": { "tr": "", "en": "" }
+      },
+      {
+        "id": "city",
+        "label": { "tr": "İkamet Şehri", "en": "City" },
+        "value": { "tr": "İstanbul", "en": "İstanbul" }
+      },
+      {
+        "id": "education",
+        "label": { "tr": "Eğitim Durumu", "en": "Education" },
+        "value": {
+          "tr": "İstanbul Aydın Ünv. - Bilgisayar Müh. (İng.)",
+          "en": "İstanbul Aydın University - Computer Engineering"
+        }
+      },
+      {
+        "id": "jobPrefs",
+        "label": { "tr": "Tercih Ettiği Rol", "en": "Job Prefs" },
+        "value": { "tr": "Frontend, UI", "en": "Frontend, UI" }
+      }
+    ],
+    "about": {
+      "tr": "Merhaba, ben Gökhan. Full-Stack yazılımcı olmak için çalışıyorum. Eğer öğrenmeye hevesli, yeni meydan okumalara açık, yaratıcı birisini arıyorsanız, benimle iletişime geçebilirsiniz!",
+      "en": "Hi, I’m Gökhan. I’m a Full-Stack developer. If you are looking for a Developer who to craft solid and scalable frontend products with great user experiences. Let’s shake hands with me!"
+    }
+  },
+  "projects": {
+    "title": { "tr": "Projeler", "en": "Projects" },
+    "items": [
+      {
+        "id": "project-1",
+        "title": { "tr": "Project 1", "en": "Project 1" },
+        "description": {
+          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
+          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        },
+        "image": "/images/projects/project-1.webp",
+        "tags": ["redux", "axios"],
+        "githubUrl": "https://github.com/gkhns89/insta-clone",
+        "siteUrl": "https://github.com/gkhns89/insta-clone"
+      },
+      {
+        "id": "project-2",
+        "title": { "tr": "Project 2", "en": "Project 2" },
+        "description": {
+          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
+          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        },
+        "image": "/images/projects/project-2.webp",
+        "tags": ["redux", "axios", "react"],
+        "githubUrl": "https://github.com/gkhns89/insta-clone",
+        "siteUrl": "https://github.com/gkhns89/insta-clone"
+      },
+      {
+        "id": "project-3",
+        "title": { "tr": "Project 3", "en": "Project 3" },
+        "description": {
+          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
+          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        },
+        "image": "/images/projects/project-3.webp",
+        "tags": ["redux", "axios", "react", "wordpress"],
+        "githubUrl": "https://github.com/gkhns89/insta-clone",
+        "siteUrl": "https://github.com/gkhns89/insta-clone"
+      },
+      {
+        "id": "ss-motas",
+        "title": { "tr": "S.S. Motaş", "en": "S.S. Motaş" },
+        "description": {
+          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
+          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        },
+        "image": "/images/projects/ss-motas.webp",
+        "tags": ["Wordpress", "Visual Composer", "HTML", "php"],
+        "githubUrl": "https://github.com/gkhns89/",
+        "siteUrl": "https://ssmotas.com"
+      },
+      {
+        "id": "cozido-burger",
+        "title": { "tr": "Cozido Burger", "en": "Cozido Burger" },
+        "description": {
+          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
+          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        },
+        "image": "/images/projects/cozido-burger.webp",
+        "tags": ["Wordpress", "Visual Composer", "HTML", "php"],
+        "githubUrl": "https://github.com/gkhns89/",
+        "siteUrl": "https://www.cozidoburger.com/"
+      }
+    ]
+  },
+  "footer": {
+    "title": {
+      "tr": "Bir sonraki projemizi birlikte yapmaya ne dersin?",
+      "en": "Let’s work together on your next product."
+    }
+  }
+}
