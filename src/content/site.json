@@ -71,8 +71,8 @@
       "en": "Creative thinker Minimalism lover"
     },
     "intro": {
-      "tr": "Merhaba, ben Gökhan. Full-Stack yazılımcı olmak için çalışıyorum. Eğer öğrenmeye hevesli, yeni meydan okumalara açık, yaratıcı birisini arıyorsanız, benimle iletişime geçebilirsiniz!",
-      "en": "Hi, I’m Gökhan. I’m a Full-Stack developer. If you are looking for a Developer who to craft solid and scalable frontend products with great user experiences. Let’s shake hands with me!"
+      "tr": "Merhaba, ben Gökhan. G.codes adıyla işletmeler için web uygulamaları, SaaS ürünleri ve entegrasyonlar geliştiriyorum. Fikri birlikte netleştirip tasarımdan canlıya alıp bakımına kadar tek elden yürütüyorum. Yeni bir proje için konuşalım!",
+      "en": "Hi, I'm Gökhan. Under the G.codes name I build web applications, SaaS products and integrations for businesses — from shaping the idea and design to launch and ongoing maintenance. Let's talk about your next project!"
     },
     "hireButton": {
       "tr": "E-Posta",
@@ -86,36 +86,36 @@
     },
     "items": [
       {
-        "id": "javascript",
+        "id": "web-saas",
         "title": {
-          "tr": "Java Script",
-          "en": "Java Script"
+          "tr": "Web uygulamaları ve SaaS",
+          "en": "Web apps & SaaS"
         },
         "description": {
-          "tr": "JavaScript, HTML ve CSS ile birlikte World Wide Web'in temel teknolojilerinden biri olan bir programlama dilidir. Web sitelerinin %97'sinden fazlası, web sayfası hareketleri için istemci tarafı JavaScript kullanır ve kullanılan kod genellikle üçüncü taraf kitaplıkları içerir.",
-          "en": "JavaScript is a programming language that, along with HTML and CSS, is one of the core technologies of the World Wide Web. More than 97% of websites use client-side JavaScript for web page gestures, and the code used often includes third-party libraries."
+          "tr": "React ile hızlı ve erişilebilir arayüzler, Spring Boot ve Java ile güvenli API'ler. Çok firmalı (multi-tenant) yapı, rol bazlı yetki, raporlama ve abonelik gibi ürün ihtiyaçlarını uçtan uca kuruyorum.",
+          "en": "Fast, accessible interfaces with React and secure APIs with Spring Boot and Java. I build product essentials end to end: multi-tenancy, role-based access, reporting and subscriptions."
         }
       },
       {
-        "id": "react",
+        "id": "kurumsal-siteler",
         "title": {
-          "tr": "React.JS",
-          "en": "React.JS"
+          "tr": "Kurumsal web siteleri",
+          "en": "Corporate websites"
         },
         "description": {
-          "tr": "React kullanıcı arayüzü oluşturmaya yarayan açık kaynak kodlu bir javascript kütüphanesidir. Facebook önderliğinde bir geliştirici grubu tarafından geliştirilmekte olan React, Model-View-Controller prensibine uygun olarak oluşturulmuştur.",
-          "en": "React is an open source javascript library for creating user interfaces. React, which is being developed by a developer group led by Facebook, was created in accordance with the Model-View-Controller principle."
+          "tr": "Laravel + Filament ya da WordPress ile içeriğini kendiniz yönetebileceğiniz, iki dilli, hızlı ve arama motoru dostu siteler. Paylaşımlı hostingten kendi sunucunuza kadar kurulum ve bakım.",
+          "en": "Bilingual, fast, search-friendly websites built with Laravel + Filament or WordPress, with content you manage yourself. Setup and maintenance on anything from shared hosting to your own server."
         }
       },
       {
-        "id": "nodejs",
+        "id": "entegrasyon-masaustu",
         "title": {
-          "tr": "Node.JS",
-          "en": "Node.JS"
+          "tr": "Entegrasyon ve masaüstü",
+          "en": "Integrations & desktop"
         },
         "description": {
-          "tr": "Node.js, açık kaynaklı, genelde sunucu tarafında çalışan ve ağ bağlantılı uygulamalar için geliştirilmiş bir çalıştırma ortamıdır. Node.js uygulamaları genelde istemci tarafı betik dili olan JavaScript kullanılarak geliştirilir.",
-          "en": "Node.js is an open source runtime environment for networked applications, typically server-side. Node.js applications are typically developed using JavaScript, a client-side scripting language."
+          "tr": "ERP verisini raporlara, mağaza tabletlerine ve panolara taşıyan güvenli entegrasyonlar; .NET ile çevrimdışı da çalışan masaüstü uygulamaları.",
+          "en": "Secure integrations that bring ERP data into reports, in-store tablets and dashboards, plus .NET desktop apps that also work offline."
         }
       }
     ]
@@ -135,17 +135,6 @@
     },
     "facts": [
       {
-        "id": "birthDate",
-        "label": {
-          "tr": "Doğum Tarihi",
-          "en": "Birth Date"
-        },
-        "value": {
-          "tr": "",
-          "en": ""
-        }
-      },
-      {
         "id": "city",
         "label": {
           "tr": "İkamet Şehri",
@@ -159,29 +148,29 @@
       {
         "id": "education",
         "label": {
-          "tr": "Eğitim Durumu",
+          "tr": "Eğitim",
           "en": "Education"
         },
         "value": {
-          "tr": "İstanbul Aydın Ünv. - Bilgisayar Müh. (İng.)",
-          "en": "İstanbul Aydın University - Computer Engineering"
+          "tr": "İstanbul Aydın Üniversitesi — Bilgisayar Mühendisliği (İngilizce), 2015",
+          "en": "İstanbul Aydın University — Computer Engineering, 2015"
         }
       },
       {
-        "id": "jobPrefs",
+        "id": "focus",
         "label": {
-          "tr": "Tercih Ettiği Rol",
-          "en": "Job Prefs"
+          "tr": "Çalışma alanları",
+          "en": "Focus"
         },
         "value": {
-          "tr": "Frontend, UI",
-          "en": "Frontend, UI"
+          "tr": "Full-Stack · SaaS · Entegrasyon",
+          "en": "Full-stack · SaaS · Integrations"
         }
       }
     ],
     "about": {
-      "tr": "Merhaba, ben Gökhan. Full-Stack yazılımcı olmak için çalışıyorum. Eğer öğrenmeye hevesli, yeni meydan okumalara açık, yaratıcı birisini arıyorsanız, benimle iletişime geçebilirsiniz!",
-      "en": "Hi, I’m Gökhan. I’m a Full-Stack developer. If you are looking for a Developer who to craft solid and scalable frontend products with great user experiences. Let’s shake hands with me!"
+      "tr": "2015'te Bilgisayar Mühendisliği'nden mezun oldum. Bir yıl yazılım geliştirdikten sonra birkaç yıl BT yöneticisi olarak çalıştım ve işletmelerin teknolojiyle yaşadığı sorunları içeriden gördüm. Ardından asıl tutkum olan yazılım geliştirmeye döndüm, Workintech Full Stack programını (1000+ saat, ~80 proje) tamamladım. Bugün G.codes adıyla firmalara ürün geliştiriyorum. Gerçek bir iş problemini çözen, sade ve uzun ömürlü yazılımları seviyorum.",
+      "en": "I graduated in Computer Engineering in 2015. After a year as a software developer I spent several years as an IT manager, seeing first-hand the technology problems businesses face. I then returned to my real passion, software development, and completed Workintech's Full Stack program (1,000+ hours, ~80 projects). Today I build products for companies under the G.codes name. I like software that solves a real business problem and stays simple and maintainable."
     }
   },
   "projects": {

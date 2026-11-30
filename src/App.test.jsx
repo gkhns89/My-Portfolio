@@ -30,8 +30,9 @@ test("ana sayfa tüm bölümleriyle render edilir", async () => {
   expect(screen.getByRole("button", { name: "G.codes" })).toBeInTheDocument();
   expect(screen.queryByText(/Teklif/)).not.toBeInTheDocument();
   // Profil satırları içerikten üretilir
-  expect(screen.getByText("Doğum Tarihi")).toBeInTheDocument();
-  expect(screen.getByText("")).toBeInTheDocument();
+  expect(screen.getByText("Çalışma alanları")).toBeInTheDocument();
+  expect(screen.getByText("Full-Stack · SaaS · Entegrasyon")).toBeInTheDocument();
+  expect(screen.queryByText(/Doğum Tarihi/)).not.toBeInTheDocument();
   // Linkler ve görseller içerikteki ayarlardan gelir
   expect(screen.getByRole("link", { name: site.site.email })).toHaveAttribute(
     "href",
