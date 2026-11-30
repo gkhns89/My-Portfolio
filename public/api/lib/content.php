@@ -17,6 +17,16 @@ function etag_of(string $raw): string
     return '"' . sha1($raw) . '"';
 }
 
+/**
+ * İstemcinin gönderdiği ETag'den sürüm hash'ini çıkarır. Cloudflare sıkıştırırken etiketi zayıflatır
+ * (W/"…"), Apache/LiteSpeed sonuna -gzip ekleyebilir; bu yüzden etiket bire bir değil, içindeki
+ * sha1 üzerinden karşılaştırılır.
+ */
+function etag_hash(string $header): ?string
+{
+    return preg_match('/[a-f0-9]{40}/i', $header, $m) === 1 ? strtolower($m[0]) : null;
+}
+
 function load_schema(): object
 {
     $candidates = [
@@ -55,7 +65,7 @@ function replace_content(string $json, string $ifMatch = ''): void
     try {
         $file = content_file();
         $current = is_file($file) ? (string) file_get_contents($file) : null;
-        if ($ifMatch !== '' && $ifMatch !== '*' && ($current === null || trim($ifMatch) !== etag_of($current))) {
+        if ($ifMatch !== '' && trim($ifMatch) !== '*' && ($current === null || etag_hash($ifMatch) !== sha1($current))) {
             fail(409, 'conflict', 'İçerik siz düzenlerken değişmiş. Sayfayı yenileyip tekrar deneyin.');
         }
         if ($current !== null) {
@@ -71,7 +81,10 @@ function replace_content(string $json, string $ifMatch = ''): void
 function snapshot(string $raw): void
 {
     $dir = ensure_dir(history_dir());
-    $name = 'content-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(3)) . '.json';
+    // Mikrosaniye: aynı saniyedeki yayınlar da doğru sırada listelensin
+    $now = microtime(true);
+    $name = 'content-' . gmdate('Ymd-His', (int) $now) . '-' . sprintf('%06d', (int) (($now - floor($now)) * 1000000))
+        . '-' . bin2hex(random_bytes(3)) . '.json';
     file_put_contents($dir . '/' . $name, $raw, LOCK_EX);
 
     $files = glob($dir . '/content-*.json') ?: [];
@@ -91,7 +104,7 @@ function handle_get_content(): void
     $etag = etag_of($raw);
     header('ETag: ' . $etag);
     header('Cache-Control: no-cache');
-    if (trim($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
+    if (etag_hash((string) ($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === sha1($raw)) {
         http_response_code(304);
         exit;
     }
@@ -131,7 +144,7 @@ function handle_restore(): void
     require_admin();
     $body = read_json_body();
     $id = ($body instanceof stdClass && isset($body->id) && is_string($body->id)) ? $body->id : '';
-    if (preg_match('/^content-\d{8}-\d{6}-[a-f0-9]{6}$/', $id) !== 1 || !is_file(history_dir() . '/' . $id . '.json')) {
+    if (preg_match('/^content-\d{8}-\d{6}(-\d{6})?-[a-f0-9]{6}$/', $id) !== 1 || !is_file(history_dir() . '/' . $id . '.json')) {
         fail(404, 'not_found', 'Yedek bulunamadı.');
     }
     $raw = (string) file_get_contents(history_dir() . '/' . $id . '.json');

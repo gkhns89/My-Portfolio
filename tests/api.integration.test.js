@@ -176,9 +176,29 @@ describe.skipIf(!phpAvailable)("PHP içerik API'si", () => {
     });
     expect(stale.status).toBe(409);
 
+    // Cloudflare sıkıştırırken etiketi zayıflatır (W/"…"), sunucu -gzip ekleyebilir: yine de aynı sürüm sayılmalı
+    const current = (await api("/api/content")).headers.get("etag");
+    const weak = await api("/api/content", {
+      method: "POST",
+      json: contentWithTitle("İkinci"),
+      withCsrf: true,
+      headers: { "If-Match": `W/${current.replace(/"$/, '-gzip"')}` },
+    });
+    expect(weak.status).toBe(200);
+    const staleWeak = await api("/api/content", {
+      method: "POST",
+      json: contentWithTitle("Üçüncü"),
+      withCsrf: true,
+      headers: { "If-Match": `W/${firstEtag}` },
+    });
+    expect(staleWeak.status).toBe(409);
+    expect((await api("/api/content", { headers: { "If-None-Match": `W/${weak.body.etag}` } })).status).toBe(304);
+
     const history = await api("/api/content/history");
-    expect(history.body.items).toHaveLength(1);
-    const restored = await api("/api/content/restore", { method: "POST", json: { id: history.body.items[0].id }, withCsrf: true });
+    expect(history.body.items).toHaveLength(2);
+    // En yeni önce: [İkinci'nin yedeği, Birinci'nin yedeği]
+    expect(history.body.items[0].id > history.body.items[1].id).toBe(true);
+    const restored = await api("/api/content/restore", { method: "POST", json: { id: history.body.items[1].id }, withCsrf: true });
     expect(restored.status).toBe(200);
     expect((await api("/api/content")).body.hero.title.tr).toBe("Birinci");
 
