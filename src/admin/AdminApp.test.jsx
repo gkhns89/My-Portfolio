@@ -120,3 +120,31 @@ test("proje kartı link yazıları nereye gittiklerini açıkça söyler", async
   expect(screen.getAllByLabelText("Site linkinin yazısı (projenin site adresine gider)")).toHaveLength(2);
   expect(screen.getAllByLabelText("GitHub linkinin yazısı (projenin GitHub adresine gider)")).toHaveLength(2);
 });
+
+test("repodaki içerik yayındakinden farklıysa taslağa alınabilir", async () => {
+  const older = structuredClone(site);
+  older.projects.items = older.projects.items.slice(0, 2);
+  createServer({
+    "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
+    "GET /api/content": () => [200, older, { ETag: '"v1"' }],
+  });
+  vi.spyOn(window, "confirm").mockReturnValue(true);
+  render(<AdminApp />);
+
+  fireEvent.click(await screen.findByRole("button", { name: "Repodaki sürümü taslağa al" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Yayınlanmamış değişiklikler var.");
+  fireEvent.click(screen.getByRole("tab", { name: "Projeler" }));
+  expect(screen.getByRole("heading", { level: 3, name: /Proje listesi/ })).toHaveTextContent(
+    `(${site.projects.items.length})`
+  );
+});
+
+test("yayındaki içerik repodakiyle aynıysa taslağa alma bölümü görünmez", async () => {
+  createServer({
+    "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
+    "GET /api/content": () => [200, site, { ETag: '"v1"' }],
+  });
+  render(<AdminApp />);
+  await screen.findByRole("tab", { name: "Giriş" });
+  expect(screen.queryByRole("button", { name: "Repodaki sürümü taslağa al" })).not.toBeInTheDocument();
+});

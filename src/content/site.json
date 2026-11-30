@@ -2,10 +2,13 @@
   "$schema": "./content.schema.json",
   "version": 1,
   "defaultLocale": "tr",
-  "locales": ["tr", "en"],
+  "locales": [
+    "tr",
+    "en"
+  ],
   "site": {
     "name": "Gökhan Şişman",
-    "email": "gokhansisman@outlook.com",
+    "email": "dev@gokhan.codes",
     "links": {
       "github": "https://github.com/gkhns89",
       "linkedin": "https://www.linkedin.com/in/gokhansisman/",
@@ -14,19 +17,51 @@
   },
   "ui": {
     "tr": {
-      "theme": { "switchToDark": "GECE MODU", "switchToLight": "GÜNDÜZ MODU" },
-      "languageSwitch": { "label": "ENGLISH", "suffix": " TO SWITCH" },
-      "nav": { "skills": "Yetenekler", "projects": "Projeler", "hire": "E-Posta" },
-      "projectLinks": { "github": "GitHub", "site": "View Site" },
-      "footer": { "mailTitle": "Bana E-Posta Gönder!", "blog": "Personal Blog" },
+      "theme": {
+        "switchToDark": "GECE MODU",
+        "switchToLight": "GÜNDÜZ MODU"
+      },
+      "languageSwitch": {
+        "label": "ENGLISH",
+        "suffix": " TO SWITCH"
+      },
+      "nav": {
+        "skills": "Yetenekler",
+        "projects": "Projeler",
+        "hire": "E-Posta"
+      },
+      "projectLinks": {
+        "github": "GitHub",
+        "site": "Siteyi Gör"
+      },
+      "footer": {
+        "mailTitle": "Bana E-Posta Gönder!",
+        "blog": "Personal Blog"
+      },
       "welcomeToast": "Sayfama Hoşgeldiniz!"
     },
     "en": {
-      "theme": { "switchToDark": "DARK MODE", "switchToLight": "LIGHT MODE" },
-      "languageSwitch": { "label": "TÜRKÇE", "suffix": "'YE GEÇ" },
-      "nav": { "skills": "Skills", "projects": "Projects", "hire": "Hire me" },
-      "projectLinks": { "github": "GitHub", "site": "View Site" },
-      "footer": { "mailTitle": "Send E-Mail to Me!", "blog": "Personal Blog" },
+      "theme": {
+        "switchToDark": "DARK MODE",
+        "switchToLight": "LIGHT MODE"
+      },
+      "languageSwitch": {
+        "label": "TÜRKÇE",
+        "suffix": "'YE GEÇ"
+      },
+      "nav": {
+        "skills": "Skills",
+        "projects": "Projects",
+        "hire": "Hire me"
+      },
+      "projectLinks": {
+        "github": "GitHub",
+        "site": "View Site"
+      },
+      "footer": {
+        "mailTitle": "Send E-Mail to Me!",
+        "blog": "Personal Blog"
+      },
       "welcomeToast": "Welcome to my page!"
     }
   },
@@ -39,14 +74,23 @@
       "tr": "Merhaba, ben Gökhan. Full-Stack yazılımcı olmak için çalışıyorum. Eğer öğrenmeye hevesli, yeni meydan okumalara açık, yaratıcı birisini arıyorsanız, benimle iletişime geçebilirsiniz!",
       "en": "Hi, I’m Gökhan. I’m a Full-Stack developer. If you are looking for a Developer who to craft solid and scalable frontend products with great user experiences. Let’s shake hands with me!"
     },
-    "hireButton": { "tr": "E-Posta", "en": "Hire me" }
+    "hireButton": {
+      "tr": "E-Posta",
+      "en": "Hire me"
+    }
   },
   "skills": {
-    "title": { "tr": "Yetenekler", "en": "Skills" },
+    "title": {
+      "tr": "Yetenekler",
+      "en": "Skills"
+    },
     "items": [
       {
         "id": "javascript",
-        "title": { "tr": "Java Script", "en": "Java Script" },
+        "title": {
+          "tr": "Java Script",
+          "en": "Java Script"
+        },
         "description": {
           "tr": "JavaScript, HTML ve CSS ile birlikte World Wide Web'in temel teknolojilerinden biri olan bir programlama dilidir. Web sitelerinin %97'sinden fazlası, web sayfası hareketleri için istemci tarafı JavaScript kullanır ve kullanılan kod genellikle üçüncü taraf kitaplıkları içerir.",
           "en": "JavaScript is a programming language that, along with HTML and CSS, is one of the core technologies of the World Wide Web. More than 97% of websites use client-side JavaScript for web page gestures, and the code used often includes third-party libraries."
@@ -54,7 +98,10 @@
       },
       {
         "id": "react",
-        "title": { "tr": "React.JS", "en": "React.JS" },
+        "title": {
+          "tr": "React.JS",
+          "en": "React.JS"
+        },
         "description": {
           "tr": "React kullanıcı arayüzü oluşturmaya yarayan açık kaynak kodlu bir javascript kütüphanesidir. Facebook önderliğinde bir geliştirici grubu tarafından geliştirilmekte olan React, Model-View-Controller prensibine uygun olarak oluşturulmuştur.",
           "en": "React is an open source javascript library for creating user interfaces. React, which is being developed by a developer group led by Facebook, was created in accordance with the Model-View-Controller principle."
@@ -62,7 +109,10 @@
       },
       {
         "id": "nodejs",
-        "title": { "tr": "Node.JS", "en": "Node.JS" },
+        "title": {
+          "tr": "Node.JS",
+          "en": "Node.JS"
+        },
         "description": {
           "tr": "Node.js, açık kaynaklı, genelde sunucu tarafında çalışan ve ağ bağlantılı uygulamalar için geliştirilmiş bir çalıştırma ortamıdır. Node.js uygulamaları genelde istemci tarafı betik dili olan JavaScript kullanılarak geliştirilir.",
           "en": "Node.js is an open source runtime environment for networked applications, typically server-side. Node.js applications are typically developed using JavaScript, a client-side scripting language."
@@ -71,23 +121,47 @@
     ]
   },
   "profile": {
-    "title": { "tr": "Profil", "en": "Profile" },
-    "detailsTitle": { "tr": "Profil", "en": "Profile" },
-    "aboutTitle": { "tr": "Hakkımda", "en": "About Me" },
+    "title": {
+      "tr": "Profil",
+      "en": "Profile"
+    },
+    "detailsTitle": {
+      "tr": "Profil",
+      "en": "Profile"
+    },
+    "aboutTitle": {
+      "tr": "Hakkımda",
+      "en": "About Me"
+    },
     "facts": [
       {
         "id": "birthDate",
-        "label": { "tr": "Doğum Tarihi", "en": "Birth Date" },
-        "value": { "tr": "", "en": "" }
+        "label": {
+          "tr": "Doğum Tarihi",
+          "en": "Birth Date"
+        },
+        "value": {
+          "tr": "",
+          "en": ""
+        }
       },
       {
         "id": "city",
-        "label": { "tr": "İkamet Şehri", "en": "City" },
-        "value": { "tr": "İstanbul", "en": "İstanbul" }
+        "label": {
+          "tr": "İkamet Şehri",
+          "en": "City"
+        },
+        "value": {
+          "tr": "İstanbul",
+          "en": "İstanbul"
+        }
       },
       {
         "id": "education",
-        "label": { "tr": "Eğitim Durumu", "en": "Education" },
+        "label": {
+          "tr": "Eğitim Durumu",
+          "en": "Education"
+        },
         "value": {
           "tr": "İstanbul Aydın Ünv. - Bilgisayar Müh. (İng.)",
           "en": "İstanbul Aydın University - Computer Engineering"
@@ -95,8 +169,14 @@
       },
       {
         "id": "jobPrefs",
-        "label": { "tr": "Tercih Ettiği Rol", "en": "Job Prefs" },
-        "value": { "tr": "Frontend, UI", "en": "Frontend, UI" }
+        "label": {
+          "tr": "Tercih Ettiği Rol",
+          "en": "Job Prefs"
+        },
+        "value": {
+          "tr": "Frontend, UI",
+          "en": "Frontend, UI"
+        }
       }
     ],
     "about": {
@@ -105,67 +185,187 @@
     }
   },
   "projects": {
-    "title": { "tr": "Projeler", "en": "Projects" },
+    "title": {
+      "tr": "Projeler",
+      "en": "Projects"
+    },
     "items": [
       {
-        "id": "project-1",
-        "title": { "tr": "Project 1", "en": "Project 1" },
-        "description": {
-          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
-          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        "id": "gumruk-io",
+        "title": {
+          "tr": "Gümrük.io",
+          "en": "Gümrük.io"
         },
-        "image": "/images/projects/project-1.webp",
-        "tags": ["redux", "axios"],
-        "githubUrl": "https://github.com/gkhns89/insta-clone",
-        "siteUrl": "https://github.com/gkhns89/insta-clone"
+        "description": {
+          "tr": "Gümrük müşavirlikleri için uçtan uca takip platformu (SaaS): beyanname ve antrepo takibi, kurye evrak seferleri, haritada canlı konteyner ve konşimento takibi (G-Radar), vekaletler, abonelik ve raporlama.",
+          "en": "End-to-end tracking platform (SaaS) for customs brokerages: declaration and bonded-warehouse tracking, courier document runs, live container and bill-of-lading tracking on a map (G-Radar), agency agreements, subscriptions and reporting."
+        },
+        "image": "/images/projects/gumruk-io.webp",
+        "tags": [
+          "React 19",
+          "Spring Boot",
+          "Java 21",
+          "MySQL",
+          "MapLibre GL",
+          "Tailwind CSS"
+        ],
+        "siteUrl": "https://gumruk.io"
       },
       {
-        "id": "project-2",
-        "title": { "tr": "Project 2", "en": "Project 2" },
-        "description": {
-          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
-          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        "id": "mesaim",
+        "title": {
+          "tr": "Mesaim",
+          "en": "Mesaim"
         },
-        "image": "/images/projects/project-2.webp",
-        "tags": ["redux", "axios", "react"],
-        "githubUrl": "https://github.com/gkhns89/insta-clone",
-        "siteUrl": "https://github.com/gkhns89/insta-clone"
+        "description": {
+          "tr": "Firmaların giriş-çıkış, izin, saha görevi ve aylık puantajını tek yerde toplayan çok firmalı (multi-tenant) SaaS. Telefona kurulan web uygulaması (PWA) olarak çalışır; ofise kurulan küçük bir ağ ajanıyla çalışanları Wi-Fi üzerinden kendiliğinden tanır, konum doğrulaması sunucuda yapılır.",
+          "en": "Multi-tenant SaaS that brings companies' attendance, leave, field duties and monthly timesheets into one place. Runs as an installable web app (PWA) on phones; a small on-premise network agent recognises employees over office Wi-Fi, and location checks are verified server-side."
+        },
+        "image": "/images/projects/mesaim.webp",
+        "tags": [
+          "React 19",
+          "PWA",
+          "Spring Boot 4",
+          "Java 21",
+          "MySQL",
+          "Multi-tenant"
+        ],
+        "siteUrl": "https://mesaim.app"
       },
       {
-        "id": "project-3",
-        "title": { "tr": "Project 3", "en": "Project 3" },
-        "description": {
-          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
-          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+        "id": "medosa",
+        "title": {
+          "tr": "Medosa Gümrük Müşavirliği",
+          "en": "Medosa Customs Brokerage"
         },
-        "image": "/images/projects/project-3.webp",
-        "tags": ["redux", "axios", "react", "wordpress"],
-        "githubUrl": "https://github.com/gkhns89/insta-clone",
-        "siteUrl": "https://github.com/gkhns89/insta-clone"
+        "description": {
+          "tr": "1989'dan beri hizmet veren gümrük müşavirliği firmasının kurumsal sitesi: hizmetler, sektörel haber akışı, e-uygulamalar ve iletişim formları. Sunucu tarafında render edilen (SSR) React uygulaması olarak kendi sunucusunda çalışıyor.",
+          "en": "Corporate website of a customs brokerage serving since 1989: services, an industry news feed, e-services and contact forms. A server-side rendered (SSR) React app running on its own server."
+        },
+        "image": "/images/projects/medosa.webp",
+        "tags": [
+          "TanStack Start",
+          "React 19",
+          "PostgreSQL",
+          "Drizzle ORM",
+          "Node.js"
+        ],
+        "siteUrl": "https://www.medosa.com.tr"
+      },
+      {
+        "id": "yildirim-tibbi",
+        "title": {
+          "tr": "Yıldırım Tıbbi Cihazlar",
+          "en": "Yıldırım Medical Devices"
+        },
+        "description": {
+          "tr": "Hastanelere medikal gaz sistemleri kuran firmanın iki dilli (TR/EN) kurumsal sitesi: proje referansları, ürün kataloğu ve bilgi merkezi. Tüm içerik Filament tabanlı yönetim panelinden yönetiliyor.",
+          "en": "Bilingual (TR/EN) corporate website of a company that builds medical gas systems for hospitals: project references, a product catalogue and a knowledge centre. All content is managed from a Filament-based admin panel."
+        },
+        "image": "/images/projects/yildirim-tibbi.webp",
+        "tags": [
+          "Laravel 13",
+          "Filament 5",
+          "PHP 8.4",
+          "Tailwind CSS 4"
+        ],
+        "siteUrl": "https://yildirimtibbi.com"
+      },
+      {
+        "id": "garagetrack",
+        "title": {
+          "tr": "GarageTrack",
+          "en": "GarageTrack"
+        },
+        "description": {
+          "tr": "Oto aksesuar ve ses sistemi dükkanları için çevrimdışı çalışan masaüstü uygulaması: stok, satış, cari hesaplar, kasa, araç iş emirleri, barkod etiketi ve garanti takibi. Lisanslama ve otomatik güncelleme içerir. (Görseldeki veriler örnektir.)",
+          "en": "Offline desktop app for car accessory and audio shops: stock, sales, customer accounts, cash register, vehicle work orders, barcode labels and warranty tracking. Includes licensing and automatic updates. (Data shown is sample data.)"
+        },
+        "image": "/images/projects/garagetrack.webp",
+        "tags": [
+          ".NET 10",
+          "WPF",
+          "EF Core",
+          "SQLite",
+          "MVVM"
+        ],
+        "githubUrl": "https://github.com/gkhns89/garage-track-releases"
+      },
+      {
+        "id": "erp-entegrasyonlari",
+        "title": {
+          "tr": "Perakende ERP Entegrasyonları",
+          "en": "Retail ERP Integrations"
+        },
+        "description": {
+          "tr": "Mikro ERP kullanan, elektrik ve aydınlatma malzemeleri satan çok mağazalı bir perakende zinciri için üç uygulama: yönetim raporları paneli, mağaza tabletlerinde barkodla fiyat sorgulama ve kampanya ekranı, açık sipariş panosu. ERP verisi, sunucuya dışarıdan erişim açmadan çalışan bir ajanla aktarılıyor. (Firma adı ve veriler örnektir.)",
+          "en": "Three apps for a multi-store electrical and lighting supplies chain running Mikro ERP: a management reporting panel, in-store tablets for barcode price lookup and campaigns, and an open-orders board. ERP data is synced by an agent that needs no inbound access to the server. (Company name and data are samples.)"
+        },
+        "image": "/images/projects/erp-entegrasyonlari.webp",
+        "tags": [
+          "PHP 8.2",
+          "Spring Boot",
+          "Kotlin",
+          ".NET 8",
+          "SQL Server",
+          "MySQL"
+        ]
+      },
+      {
+        "id": "video-rotator",
+        "title": {
+          "tr": "Video Rotator for Instagram",
+          "en": "Video Rotator for Instagram"
+        },
+        "description": {
+          "tr": "Instagram'da yan çekilmiş videoları masaüstünde tek tıkla döndürüp yatay izlemeyi sağlayan Chrome eklentisi. Hiçbir veri toplamaz, ek izin istemez; Chrome Web Mağazası'nda yayında.",
+          "en": "Chrome extension that rotates sideways Instagram videos on desktop in one click so they can be watched in landscape. Collects no data and needs no extra permissions; published on the Chrome Web Store."
+        },
+        "image": "/images/projects/video-rotator.webp",
+        "tags": [
+          "JavaScript",
+          "Chrome Extension",
+          "Manifest V3"
+        ],
+        "githubUrl": "https://github.com/gkhns89/insta-rotate",
+        "siteUrl": "https://chromewebstore.google.com/detail/video-rotator-for-instagr/lggajcapalmcifkfekhpddbldfdgfomj"
       },
       {
         "id": "ss-motas",
-        "title": { "tr": "S.S. Motaş", "en": "S.S. Motaş" },
+        "title": {
+          "tr": "S.S. Motaş",
+          "en": "S.S. Motaş"
+        },
         "description": {
-          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
-          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+          "tr": "S.S. Çatalca Motorlu Taşıyıcılar Kooperatifi'nin kurumsal sitesi: yurtiçi nakliye hizmetleri ve iletişim bilgileri. WordPress üzerinde özel tasarımla geliştirildi.",
+          "en": "Corporate website of a road freight cooperative in Çatalca, Istanbul: domestic transport services and contact details. Built on WordPress with a custom design."
         },
         "image": "/images/projects/ss-motas.webp",
-        "tags": ["Wordpress", "Visual Composer", "HTML", "php"],
-        "githubUrl": "https://github.com/gkhns89/",
-        "siteUrl": "https://ssmotas.com"
+        "tags": [
+          "WordPress",
+          "Visual Composer",
+          "HTML",
+          "PHP"
+        ],
+        "siteUrl": "https://www.ssmotas.com"
       },
       {
         "id": "cozido-burger",
-        "title": { "tr": "Cozido Burger", "en": "Cozido Burger" },
+        "title": {
+          "tr": "Cozido Burger",
+          "en": "Cozido Burger"
+        },
         "description": {
-          "tr": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use.",
-          "en": "I will explain here what I want to talk about the project. This project was a very successful choice to express my functions in my run. Below are some of the special methods I use."
+          "tr": "Gurme burger restoranı için menüyü ve şube bilgilerini sunan tanıtım sitesi. WordPress üzerinde özel tasarımla geliştirildi.",
+          "en": "Showcase website for a gourmet burger restaurant presenting its menu and branch information. Built on WordPress with a custom design."
         },
         "image": "/images/projects/cozido-burger.webp",
-        "tags": ["Wordpress", "Visual Composer", "HTML", "php"],
-        "githubUrl": "https://github.com/gkhns89/",
-        "siteUrl": "https://www.cozidoburger.com/"
+        "tags": [
+          "WordPress",
+          "Visual Composer",
+          "HTML",
+          "PHP"
+        ]
       }
     ]
   },

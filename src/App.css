@@ -57,5 +57,6 @@
 }
 
 .pItem {
-  @apply box-border min-w-0 p-3;
+  /* Linkler kartın altına hizalansın (açıklama uzunlukları farklı) */
+  @apply box-border min-w-0 p-3 flex flex-col;
 }

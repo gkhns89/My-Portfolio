@@ -111,6 +111,17 @@ export default function ContentEditor({ csrfToken, onUnauthorized }) {
     }
   };
 
+  // Repodaki site.json (build'e gömülü) yayındakinden farklıysa: geliştirici tarafında
+  // eklenen içerik (ör. yeni projeler) panelden incelenip yayınlanabilsin
+  const bundledJson = useMemo(() => JSON.stringify(bundledContent), []);
+  const bundledDiffers = published && saved !== bundledJson;
+  const loadBundled = () => {
+    const message = dirty
+      ? "Yayınlanmamış değişiklikleriniz kaybolacak. Repodaki sürüm taslağa alınsın mı?"
+      : "Repodaki sürüm taslağa alınsın mı? İnceleyip \"Yayınla\"ya basana kadar sitede değişiklik olmaz.";
+    if (window.confirm(message)) setDraft(structuredClone(bundledContent));
+  };
+
   const discard = () => {
     if (window.confirm("Yayınlanmamış tüm değişiklikler silinsin mi?")) setDraft(JSON.parse(saved));
   };
@@ -216,6 +227,19 @@ export default function ContentEditor({ csrfToken, onUnauthorized }) {
           ctx={ctx}
         />
       </section>
+
+      {bundledDiffers && (
+        <section className="space-y-3 rounded-xl border border-brand/40 bg-brand-mist/60 p-4 dark:bg-brand-panel/60">
+          <h2 className="text-lg font-semibold">Repodaki sürüm farklı</h2>
+          <p className="text-sm">
+            Sitenin koduyla gelen içerik (<code>site.json</code>) yayındakinden farklı — örneğin geliştirme
+            sırasında eklenen yeni projeler. Taslağa alıp sekmelerde inceleyebilir, uygunsa yayınlayabilirsiniz.
+          </p>
+          <button type="button" className={secondaryButton} onClick={loadBundled}>
+            Repodaki sürümü taslağa al
+          </button>
+        </section>
+      )}
 
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Geçmiş sürümler</h2>

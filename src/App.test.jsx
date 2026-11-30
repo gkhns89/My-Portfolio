@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import { within } from "@testing-library/react";
 import App from "./App";
+import site from "./content/site.json";
 import LanguagePreferenceProvider from "./Contexts/LnContext";
 import { ContentProvider } from "./content/ContentContext";
 
@@ -31,9 +33,9 @@ test("ana sayfa tüm bölümleriyle render edilir", async () => {
   expect(screen.getByText("Doğum Tarihi")).toBeInTheDocument();
   expect(screen.getByText("")).toBeInTheDocument();
   // Linkler ve görseller içerikteki ayarlardan gelir
-  expect(screen.getByRole("link", { name: "gokhansisman@outlook.com" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: site.site.email })).toHaveAttribute(
     "href",
-    "mailto:gokhansisman@outlook.com"
+    `mailto:${site.site.email}`
   );
   expect(screen.getByRole("img", { name: "Cozido Burger" })).toHaveAttribute(
     "src",
@@ -54,4 +56,26 @@ test("tema düğmesi koyu/açık modu değiştirir", () => {
   fireEvent.click(container.querySelector(".radio-btn"));
   expect(document.documentElement).toHaveClass("dark");
   expect(localStorage.getItem("theme")).toBe(JSON.stringify("dark"));
+});
+
+test("proje kartlarında yalnızca tanımlı linkler gösterilir", () => {
+  renderApp();
+  const card = (title) => within(screen.getByRole("heading", { level: 3, name: title }).closest("article"));
+
+  // GitHub'ı private, sitesi olan proje
+  const gumruk = card("Gümrük.io");
+  expect(gumruk.queryByRole("link", { name: "GitHub" })).not.toBeInTheDocument();
+  expect(gumruk.getByRole("link", { name: site.ui.tr.projectLinks.site })).toHaveAttribute("href", "https://gumruk.io");
+
+  // Hiç linki olmayan proje
+  const erp = card("Perakende ERP Entegrasyonları");
+  expect(erp.queryAllByRole("link")).toHaveLength(0);
+
+  // İki linki de olan proje, yeni sekmede güvenli açılır
+  const rotator = card("Video Rotator for Instagram");
+  for (const link of rotator.getAllByRole("link")) {
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  expect(rotator.getAllByRole("link")).toHaveLength(2);
 });

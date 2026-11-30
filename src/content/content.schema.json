@@ -110,7 +110,7 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "title", "description", "image", "tags", "githubUrl", "siteUrl"],
+            "required": ["id", "title", "description", "image", "tags"],
             "additionalProperties": false,
             "properties": {
               "id": { "$ref": "#/$defs/id" },
@@ -118,8 +118,8 @@
               "description": { "$ref": "#/$defs/localized" },
               "image": { "$ref": "#/$defs/url", "title": "Görsel (/images/... veya tam URL)" },
               "tags": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-              "githubUrl": { "$ref": "#/$defs/url" },
-              "siteUrl": { "$ref": "#/$defs/url" }
+              "githubUrl": { "$ref": "#/$defs/url", "description": "İsteğe bağlı: repo herkese açıksa" },
+              "siteUrl": { "$ref": "#/$defs/url", "description": "İsteğe bağlı: canlı site / mağaza sayfası" }
             }
           }
         }

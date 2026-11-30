@@ -116,7 +116,12 @@ export function ObjectField({ name, node, value, onChange, path, ctx, legend = f
           name={key}
           node={r.properties[key]}
           value={value?.[key]}
-          onChange={(next) => onChange({ ...value, [key]: next })}
+          onChange={(next) => {
+            // İsteğe bağlı alan boşaltılırsa tamamen kaldırılır (boş metin şemaya uymaz)
+            const copy = { ...value, [key]: next };
+            if (next === "" && !(r.required ?? []).includes(key)) delete copy[key];
+            onChange(copy);
+          }}
           path={`${path}/${key}`}
           ctx={ctx}
         />
