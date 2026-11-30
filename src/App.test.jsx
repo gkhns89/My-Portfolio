@@ -79,3 +79,10 @@ test("proje kartlarında yalnızca tanımlı linkler gösterilir", () => {
   }
   expect(rotator.getAllByRole("link")).toHaveLength(2);
 });
+
+test("kayıtlı dil tercihi sayfa diline (html lang) yansır", () => {
+  document.documentElement.lang = "tr";
+  localStorage.setItem("language", JSON.stringify("en"));
+  renderApp();
+  expect(document.documentElement.lang).toBe("en");
+});

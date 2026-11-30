@@ -12,7 +12,7 @@ const Hero = () => {
       </p>
       <div className="flex justify-between gap-8 max-[1024px]:flex-col-reverse">
         <div>
-          <h1 className="py-10 px-0 text-5xl sm:text-7xl font-bold text-[#1F2937] dark:text-[#AEBCCF]">
+          <h1 className="py-10 px-0 text-5xl sm:text-6xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-[#1F2937] dark:text-[#AEBCCF]">
             {t(hero.title)}
           </h1>
           <p className="max-w-lg pb-10">{t(hero.intro)}</p>

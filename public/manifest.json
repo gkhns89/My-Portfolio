@@ -1,14 +1,20 @@
 {
-  "short_name": "GŞ | Personal Web Page",
-  "name": "Gökhan Şişman | Personal Web Page",
+  "short_name": "G.codes",
+  "name": "Gökhan Şişman — Full-Stack Developer",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "128x128",
       "type": "image/x-icon"
+    },
+    {
+      "src": "assets/g-codes_logo.png",
+      "sizes": "800x800",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
   "theme_color": "#1e87b4",
   "background_color": "#ffffff"
