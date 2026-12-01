@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import AdminApp from "../AdminApp";
 
 const stored = {
-  host: "mail.kurumsaleposta.com",
+  host: "smtp.ornek.test",
   port: 465,
   secure: "ssl",
   user: "dev@ornek.test",
@@ -67,7 +67,7 @@ test("kayıtlı şifre gösterilmez; şifre yalnız yazılınca gönderilir; sun
   const first = calls.find((c) => c.method === "POST" && c.url === "/api/settings/mail");
   expect(first.headers["X-CSRF-Token"]).toBe("csrf-1");
   expect(first.body).not.toHaveProperty("password");
-  expect(first.body).toMatchObject({ host: "mail.kurumsaleposta.com", port: 465, from: "dev@ornek.test" });
+  expect(first.body).toMatchObject({ host: "smtp.ornek.test", port: 465, from: "dev@ornek.test" });
 
   // Sunucu değişince uyarı; şifre yazılınca gönderilir
   fireEvent.change(screen.getByLabelText("Giden sunucu (SMTP)"), { target: { value: "smtp.baska.test" } });

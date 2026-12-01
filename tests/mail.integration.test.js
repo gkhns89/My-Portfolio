@@ -226,6 +226,6 @@ describe.skipIf(!phpAvailable || external)("Panelden e-posta ayarları (Ayarlar 
     api.writeConfig("'mail_transport' => 'smtp'");
     const strict = await save(panel({ port: 6379, secure: "none" }));
     expect(strict.body.errors.map((e) => e.path).sort()).toEqual(["/port", "/secure"]);
-    expect((await save({ host: "mail.kurumsaleposta.com", port: 465, secure: "ssl", user: USER, from: USER })).status).toBe(200);
+    expect((await save({ host: "smtp.ornek.test", port: 465, secure: "ssl", user: USER, from: USER })).status).toBe(200);
   });
 });
