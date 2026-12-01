@@ -47,6 +47,22 @@
 
 /* Tailwind 4 butonlarda varsayılan imleci kaldırdı; v3 davranışını koru */
 @layer base {
+  /* Kaydırma çubuğunun yeri hep ayrılı: sayfa kısa/uzun olunca (sekme geçişi, yükleniyor anı,
+     onay penceresi) içerik sağa sola kaymasın. Boş kalan şerit kök rengiyle boyanır. */
+  html {
+    scrollbar-gutter: stable;
+    background-color: #ffffff;
+  }
+  html.dark {
+    background-color: var(--color-brand-night);
+  }
+  html.admin-page {
+    background-color: var(--color-brand-paper);
+  }
+  html.admin-page.dark {
+    background-color: var(--color-brand-night);
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
