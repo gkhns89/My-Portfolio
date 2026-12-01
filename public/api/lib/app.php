@@ -36,6 +36,7 @@ try {
         '#^/quotes/test-mail$#' => ['POST' => 'handle_quote_test_mail'],
         '#^/quotes/(q_[a-f0-9]{12})$#' => ['GET' => 'handle_quote_get', 'POST' => 'handle_quote_update'],
         '#^/quotes/(q_[a-f0-9]{12})/code$#' => ['POST' => 'handle_quote_new_code'],
+        '#^/quotes/(q_[a-f0-9]{12})/send$#' => ['POST' => 'handle_quote_send'],
         '#^/quotes/(q_[a-f0-9]{12})/delete$#' => ['POST' => 'handle_quote_delete'],
         '#^/q/([A-Za-z0-9]{22})$#' => ['GET' => 'handle_quote_view'],
         '#^/q/([A-Za-z0-9]{22})/unlock$#' => ['POST' => 'handle_quote_unlock'],

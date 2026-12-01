@@ -73,7 +73,8 @@ test("kod girilince teklif açılır; metin HTML olarak yorumlanmaz, kalın işa
 
   expect(await screen.findByRole("heading", { name: "Web Sitesi Teklifi" })).toBeInTheDocument();
   expect(calls[0].body).toEqual({ code: "abcd-efgh-jkmn" });
-  expect(container.querySelector("img")).toBeNull();
+  expect(container.querySelector('img[src="x"]')).toBeNull(); // enjekte edilen <img> render edilmez (logo hariç)
+  expect(screen.getByText(/<img src=x onerror/)).toBeInTheDocument();
   expect(screen.getByText("önemli").tagName).toBe("STRONG");
   expect(screen.getByText(/45\.000/)).toBeInTheDocument();
   expect(sessionStorage.getItem(`quote-access:${TOKEN}`)).toBe("erisim-1");

@@ -63,6 +63,33 @@ function update_quote(string $id, callable $fn)
     }
 }
 
+/**
+ * Sıradaki teklif numarası (GC-2026-001). Kalıcı sayaç: silinen bir teklifin numarası
+ * (müşteriye gitmiş olabilir) yeniden verilmez; sayım değil en büyük numara esas alınır.
+ */
+function next_quote_number(string $prefix, string $year): string
+{
+    $series = ($prefix !== '' ? $prefix : 'GC') . '-' . $year;
+    $lock = fopen(quotes_dir() . '/.lock', 'c');
+    flock($lock, LOCK_EX);
+    try {
+        $file = quotes_dir() . '/.counter.json';
+        $counters = is_file($file) ? (json_decode((string) file_get_contents($file), true) ?: []) : [];
+        $last = (int) ($counters[$series] ?? 0);
+        foreach (all_quotes() as $quote) {
+            if (preg_match('/^' . preg_quote($series, '/') . '-(\d+)$/', (string) ($quote->number ?? ''), $m)) {
+                $last = max($last, (int) $m[1]);
+            }
+        }
+        $counters[$series] = $last + 1;
+        atomic_write($file, json_encode($counters, JSON_PRETTY_PRINT) . "\n");
+        return sprintf('%s-%03d', $series, $last + 1);
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
 /** @return object[] */
 function all_quotes(): array
 {
@@ -274,6 +301,13 @@ function send_quote_mail(string $subject, string $body): bool
     }
 }
 
+/** Bildirim e-postalarındaki "Panelde aç" linki. */
+function quote_admin_link(object $quote): string
+{
+    $host = $_SERVER['HTTP_HOST'] ?? 'gokhan.codes';
+    return 'https://' . $host . '/admin/teklifler/' . $quote->id;
+}
+
 function quote_link(object $quote): string
 {
     $host = $_SERVER['HTTP_HOST'] ?? 'gokhan.codes';
@@ -319,11 +353,10 @@ function handle_quote_create(): void
 
     $code = generate_quote_code();
     $year = substr($today, 0, 4);
-    $count = count(array_filter(all_quotes(), fn ($q) => str_starts_with($q->number ?? '', ($settings->numberPrefix ?? 'GC') . '-' . $year)));
     $quote = (object) [
         'id' => 'q_' . bin2hex(random_bytes(6)),
         'token' => random_token(22),
-        'number' => sprintf('%s-%s-%03d', $settings->numberPrefix ?? 'GC', $year, $count + 1),
+        'number' => next_quote_number((string) ($settings->numberPrefix ?? 'GC'), $year),
         'codeHash' => password_hash(normalize_quote_code($code), PASSWORD_DEFAULT),
         'codeVersion' => 1,
         'createdAt' => now_iso(),
@@ -361,6 +394,84 @@ function handle_quote_update(string $id): void
         return $quote;
     });
     send_json(200, ['quote' => quote_admin_view($quote)], ['Cache-Control' => 'no-store']);
+}
+
+/**
+ * Teklifi müşteriye e-postayla gönderir: { to, code? | newCode? }
+ * - code: panelde görünen mevcut kod (hash ile doğrulanır) e-postaya eklenir
+ * - newCode: yeni kod üretilir; yalnız e-posta GİDERSE kaydedilir (eski kod o zaman geçersiz olur)
+ * - ikisi de yoksa yalnız link gider (kod ayrı kanaldan iletilir)
+ */
+function handle_quote_send(string $id): void
+{
+    require_admin();
+    $body = read_json_body();
+    $to = ($body instanceof stdClass && isset($body->to) && is_string($body->to)) ? trim($body->to) : '';
+    $code = ($body instanceof stdClass && isset($body->code) && is_string($body->code)) ? $body->code : '';
+    $newCode = ($body instanceof stdClass && ($body->newCode ?? false) === true);
+
+    $quote = read_quote($id);
+    if ($quote === null) {
+        fail(404, 'not_found', 'Teklif bulunamadı.');
+    }
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $to)) {
+        fail(422, 'invalid_recipient', 'Geçerli bir alıcı e-posta adresi girin.');
+    }
+    if (($quote->data->status ?? '') !== 'yayinda') {
+        fail(422, 'not_published', 'Önce teklifin durumunu “Yayında” yapıp kaydedin.');
+    }
+    if (($quote->acceptance ?? null) !== null) {
+        fail(422, 'already_accepted', 'Bu teklif zaten kabul edildi.');
+    }
+    if (quote_expired($quote)) {
+        fail(422, 'expired', 'Teklifin geçerlilik tarihi geçmiş; tarihi güncelleyip kaydedin.');
+    }
+    if ($newCode) {
+        $code = generate_quote_code();
+    } elseif ($code !== '' && !password_verify(normalize_quote_code($code), $quote->codeHash)) {
+        fail(422, 'invalid_code', 'Bu kod artık geçerli değil (yenilenmiş olabilir). Yeni kodla gönderin.');
+    }
+
+    $data = $quote->data;
+    $provider = $data->provider ?? new stdClass();
+    $greeting = trim((string) ($data->client->contactName ?? '')) ?: $data->client->name;
+    $validUntil = implode('.', array_reverse(explode('-', $data->validUntil)));
+    $lines = [
+        "Merhaba {$greeting},",
+        '',
+        "{$data->client->name} için hazırladığım “{$data->title}” fiyat teklifini aşağıdaki bağlantıdan inceleyebilirsiniz.",
+        '',
+        'Teklif: ' . quote_link($quote),
+        $code !== '' ? 'Erişim kodu: ' . $code : 'Erişim kodunu ayrıca ileteceğim.',
+        "Geçerlilik: {$validUntil} tarihine kadar",
+        '',
+        'Teklifi sayfanın sonundan onaylayabilir, “PDF olarak indir” ile kaydedebilirsiniz. Sorularınız için bu e-postayı yanıtlamanız yeterli.',
+        '',
+        'Saygılarımla,',
+        (string) ($provider->name ?? 'G.Codes'),
+        implode(' · ', array_filter([(string) ($provider->email ?? ''), (string) ($provider->phone ?? ''), preg_replace('#^https?://#', '', (string) ($provider->web ?? ''))])),
+    ];
+    $replyTo = (string) ($provider->email ?? '') ?: (string) (quote_settings()->notifyEmail ?? '');
+
+    try {
+        deliver_mail(sender_address(), $to, "{$data->title} — fiyat teklifi ({$quote->number})", implode("\n", $lines) . "\n", $replyTo);
+    } catch (Throwable $e) {
+        error_log('[api] teklif gönderilemedi: ' . $e->getMessage());
+        fail(422, 'mail_failed', 'E-posta gönderilemedi: ' . $e->getMessage());
+    }
+
+    $quote = update_quote($id, function (object $q) use ($to, $code, $newCode) {
+        if ($newCode) {
+            $q->codeHash = password_hash(normalize_quote_code($code), PASSWORD_DEFAULT);
+            $q->codeVersion = (int) $q->codeVersion + 1;
+        }
+        $sent = array_slice((array) ($q->sent ?? []), -49);
+        $sent[] = (object) ['at' => now_iso(), 'to' => $to, 'withCode' => $code !== ''];
+        $q->sent = $sent;
+        $q->updatedAt = now_iso();
+        return $q;
+    });
+    send_json(200, ['quote' => quote_admin_view($quote), 'code' => $newCode ? $code : null], ['Cache-Control' => 'no-store']);
 }
 
 function handle_quote_new_code(string $id): void
@@ -437,7 +548,7 @@ function notify_first_view(object $quote): void
         $quote->notified->firstView = true;
         send_quote_mail(
             "Teklif açıldı: {$quote->number} — {$quote->data->client->name}",
-            "{$quote->data->client->name} için hazırladığınız \"{$quote->data->title}\" teklifi ilk kez görüntülendi.\n\nTeklif: {$quote->number}\nZaman: " . istanbul_time() . "\n"
+            "{$quote->data->client->name} için hazırladığınız \"{$quote->data->title}\" teklifi ilk kez görüntülendi.\n\nTeklif: {$quote->number}\nZaman: " . istanbul_time() . "\n\nPanelde aç: " . quote_admin_link($quote) . "\n"
         );
     }
 }
@@ -538,7 +649,7 @@ function handle_quote_accept(string $token): void
     }
     send_quote_mail(
         "Teklif kabul edildi: {$quote->number} — {$quote->data->client->name}",
-        "\"{$quote->data->title}\" teklifi kabul edildi.\n\nKabul eden: {$name}{$packageName}\nZaman: " . istanbul_time() . "\nTeklif: {$quote->number}\n"
+        "\"{$quote->data->title}\" teklifi kabul edildi.\n\nKabul eden: {$name}{$packageName}\nZaman: " . istanbul_time() . "\nTeklif: {$quote->number}\n\nPanelde aç: " . quote_admin_link($quote) . "\n"
     );
     send_json(200, ['quote' => quote_public_view($quote)], ['Cache-Control' => 'no-store']);
 }

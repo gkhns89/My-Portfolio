@@ -123,3 +123,40 @@ test("kabul edilmiş teklif kilitlidir: form yerine kabul edilen hali gösterili
   expect(screen.queryByLabelText("Teklif başlığı")).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: /Kaydet/ })).not.toBeInTheDocument();
 });
+
+test("yayındaki teklif kaydedilince müşteriye e-postayla gönderme sorulur; yeni kodla gönderilir", async () => {
+  const published = {
+    ...created,
+    data: { ...created.data, status: "yayinda", title: "Kurumsal Site", client: { name: "Örnek Firma", email: "musteri@ornek.test" } },
+  };
+  const calls = server({
+    "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-1" }],
+    [`GET /api/quotes/${created.id}`]: () => [200, { quote: published }],
+    [`POST /api/quotes/${created.id}`]: (init) => [200, { quote: { ...published, data: JSON.parse(init.body) } }],
+    [`POST /api/quotes/${created.id}/send`]: () => [
+      200,
+      { quote: { ...published, sent: [{ at: "2026-12-01T10:00:00+03:00", to: "musteri@ornek.test", withCode: true }] }, code: "WXYZ-2345-6789" },
+    ],
+  });
+  renderAt(`/admin/teklifler/${created.id}`);
+
+  fireEvent.change(await screen.findByLabelText("Teklif başlığı"), { target: { value: "Kurumsal Site v2" } });
+  fireEvent.click(screen.getAllByRole("button", { name: "Kaydet" })[0]);
+
+  const panel = await screen.findByRole("region", { name: "E-postayla gönder" });
+  expect(panel).toHaveTextContent("Teklif müşteriye e-postayla gönderilsin mi?");
+  expect(screen.getByLabelText("Alıcı")).toHaveValue("musteri@ornek.test");
+  // Kod ekranda değil → varsayılan "yalnız link"; mevcut kod seçeneği yok
+  expect(screen.getByRole("radio", { name: /Yalnız link/ })).toBeChecked();
+  expect(screen.queryByRole("radio", { name: /Ekranda görünen kodu/ })).not.toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("radio", { name: /Yeni kod oluştur/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Gönder" }));
+
+  expect(await screen.findByText("WXYZ-2345-6789")).toBeInTheDocument(); // yeni kod bir kez gösterilir
+  const sent = calls.find((c) => c.url === `/api/quotes/${created.id}/send`);
+  expect(sent.body).toEqual({ to: "musteri@ornek.test", newCode: true });
+  expect(sent.headers["X-CSRF-Token"]).toBe("csrf-1");
+  expect(screen.queryByRole("region", { name: "E-postayla gönder" })).not.toBeInTheDocument();
+  expect(screen.getByText(/musteri@ornek\.test \(kodlu\)/)).toBeInTheDocument();
+});

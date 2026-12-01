@@ -1,5 +1,5 @@
 // Tek teklifin düzenleyicisi (/admin/teklifler/:id)
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ApiError, api } from "../api";
@@ -93,9 +93,84 @@ function Tracking({ quote }) {
           </dd>
         </>
       )}
+      {quote.sent?.length > 0 && (
+        <>
+          <dt className="text-brand-charcoal dark:text-brand-slate">E-postayla</dt>
+          <dd>
+            {quote.sent
+              .slice(-3)
+              .reverse()
+              .map((entry) => `${formatDateTime(entry.at)} → ${entry.to}${entry.withCode ? " (kodlu)" : " (yalnız link)"}`)
+              .join(" · ")}
+          </dd>
+        </>
+      )}
       <dt className="text-brand-charcoal dark:text-brand-slate">Oluşturuldu</dt>
       <dd>{formatDateTime(quote.createdAt)}</dd>
     </dl>
+  );
+}
+
+/** Teklifi müşteriye e-postayla gönderme kutusu (kaydettikten sonra sorulur ya da düğmeyle açılır). */
+function SendPanel({ quote, knownCode, prompt, onSend, onClose, busy }) {
+  const [to, setTo] = useState(quote.data.client?.email ?? "");
+  // Sunucu kodu bilmez (yalnız hash): panelde görünüyorsa o eklenir; yoksa yeni kod ya da yalnız link
+  const [mode, setMode] = useState(knownCode ? "known" : "link");
+  const ref = useRef(null);
+  useEffect(() => ref.current?.scrollIntoView?.({ behavior: "smooth", block: "center" }), []);
+
+  const options = [
+    knownCode && ["known", `Ekranda görünen kodu ekle (${knownCode})`],
+    ["new", "Yeni kod oluştur ve ekle — eski kod geçersiz olur"],
+    ["link", "Yalnız link gönder — kodu ayrıca (WhatsApp, telefon) iletirim"],
+  ].filter(Boolean);
+
+  return (
+    <section
+      ref={ref}
+      aria-label="E-postayla gönder"
+      className="rounded-xl border-2 border-brand bg-white p-5 shadow-sm dark:bg-brand-abyss"
+    >
+      <h2 className="text-lg font-semibold">{prompt ? "Teklif müşteriye e-postayla gönderilsin mi?" : "Teklifi e-postayla gönder"}</h2>
+      <p className="mt-1 text-sm text-brand-charcoal dark:text-brand-slate">
+        E-postada teklif linki ve geçerlilik tarihi yer alır; müşteri yanıtlarsa yanıt teklifteki “Hazırlayan” e-postasına gelir.
+      </p>
+      <form
+        className="mt-4 space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSend({ to: to.trim(), ...(mode === "known" ? { code: knownCode } : mode === "new" ? { newCode: true } : {}) });
+        }}
+      >
+        <TextInput label="Alıcı" type="email" value={to} onChange={setTo} required />
+        <fieldset>
+          <legend className="mb-2 text-sm font-semibold">Erişim kodu</legend>
+          <div className="space-y-1.5">
+            {options.map(([value, label]) => (
+              <label key={value} className="flex items-start gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="send-code"
+                  value={value}
+                  checked={mode === value}
+                  onChange={() => setMode(value)}
+                  className="mt-1 accent-brand-deep"
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div className="flex flex-wrap gap-2">
+          <button type="submit" className={primaryButton} disabled={busy || !to.trim()}>
+            {busy ? "Gönderiliyor…" : "Gönder"}
+          </button>
+          <button type="button" className={secondaryButton} onClick={onClose} disabled={busy}>
+            {prompt ? "Şimdi değil" : "Vazgeç"}
+          </button>
+        </div>
+      </form>
+    </section>
   );
 }
 
@@ -251,6 +326,7 @@ export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRe
   const [errors, setErrors] = useState([]);
   const [busy, setBusy] = useState(false);
   const [missing, setMissing] = useState(false);
+  const [sendPanel, setSendPanel] = useState(null); // null | { prompt: bool }
 
   useEffect(() => {
     let cancelled = false;
@@ -304,13 +380,33 @@ export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRe
     }
     setBusy(true);
     try {
+      const wasPublished = quote.data.status === "yayinda";
       const saved = await api.saveQuote(quote.id, draft, csrfToken);
       setQuote(saved);
       setDraft(saved.data);
       toast.success(saved.data.status === "yayinda" ? "Kaydedildi — teklif yayında." : "Kaydedildi.");
+      // Yeni yayına alındıysa ya da hiç gönderilmediyse sor (müşteri e-postası varsa)
+      if (saved.data.status === "yayinda" && saved.data.client?.email && (!wasPublished || !saved.sent?.length)) {
+        setSendPanel({ prompt: true });
+      }
     } catch (error) {
       if (error instanceof ApiError && error.status === 422) setErrors(serverErrors(error.details));
       reportError(error, "Kaydedilemedi.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const sendQuote = async (body) => {
+    setBusy(true);
+    try {
+      const result = await api.sendQuote(quote.id, body, csrfToken);
+      setQuote(result.quote);
+      if (result.code) onCodeRevealed(quote.id, result.code);
+      setSendPanel(null);
+      toast.success(`Teklif ${body.to} adresine gönderildi.`);
+    } catch (error) {
+      reportError(error, "Gönderilemedi.");
     } finally {
       setBusy(false);
     }
@@ -373,6 +469,18 @@ export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRe
 
       {code && <CodeBanner quote={quote} code={code} onDismiss={onDismissCode} />}
 
+      {sendPanel && !locked && (
+        <SendPanel
+          key={`${quote.id}-${code ?? ""}`}
+          quote={quote}
+          knownCode={code}
+          prompt={sendPanel.prompt}
+          busy={busy}
+          onSend={sendQuote}
+          onClose={() => setSendPanel(null)}
+        />
+      )}
+
       <Panel title="Paylaşım ve takip">
         <div className="flex flex-wrap items-center gap-2">
           <code className="min-w-0 flex-1 truncate rounded bg-brand-paper px-2 py-1.5 text-sm dark:bg-brand-panel">{quoteUrl(quote.token)}</code>
@@ -383,6 +491,17 @@ export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRe
           >
             Linki kopyala
           </button>
+          {!locked && (
+            <button
+              type="button"
+              className={secondaryButton}
+              onClick={() => setSendPanel({ prompt: false })}
+              disabled={quote.data.status !== "yayinda" || dirty}
+              title={quote.data.status !== "yayinda" ? "Önce durumu “Yayında” yapıp kaydedin" : dirty ? "Önce kaydedin" : undefined}
+            >
+              E-postayla gönder
+            </button>
+          )}
           <button type="button" className={secondaryButton} onClick={renewCode}>
             Kodu yenile
           </button>

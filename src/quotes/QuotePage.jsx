@@ -2,7 +2,7 @@
 // Ziyaretçiler bu dosyayı ana sayfada indirmez (App.jsx'te lazy yüklenir).
 import React, { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import QuoteDocument from "./QuoteDocument";
+import QuoteDocument, { Logo } from "./QuoteDocument";
 import { formatDateTime } from "./format";
 import { quoteApi, storeAccess, storedAccess } from "./publicApi";
 
@@ -43,16 +43,7 @@ function usePageHead(title) {
 function Card({ children }) {
   return (
     <div className="mx-auto mt-16 max-w-md rounded-2xl bg-white p-8 text-[#374151] shadow-lg">
-      <div className="mb-6 flex items-center gap-2">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" className="h-8 w-8" aria-hidden="true">
-          <path
-            fill="#1e87b4"
-            d="M1003.8514,173.174C905.3471,82.2173,775.2055,26.8712,632.4968,26.8712c-307.37,0-556.5426,256.6343-556.5426,573.2091,0,261.247,169.6977,481.65,401.7474,550.7183Z"
-          />
-          <polygon fill="#82a1aa" points="1124.046 1173.129 609.642 1173.129 893.395 651.922 1124.042 651.922 1124.046 1173.129" />
-        </svg>
-        <span className="text-lg font-semibold text-brand-charcoal">G.Codes</span>
-      </div>
+      <Logo className="mb-6 h-9 w-auto" />
       {children}
     </div>
   );

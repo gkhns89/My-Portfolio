@@ -17,23 +17,23 @@ const SMTP_TIMEOUT_SECONDS = 15;
 const MAIL_FROM_NAME = 'G.Codes'; // gönderen adı (marka yazımı: G.Codes)
 
 /** @throws RuntimeException */
-function deliver_mail(string $from, string $to, string $subject, string $body): void
+function deliver_mail(string $from, string $to, string $subject, string $body, string $replyTo = ''): void
 {
     $config = config();
     if (($config['mail_transport'] ?? '') === 'log') { // yerel geliştirme / testler
         file_put_contents(
             data_dir() . '/mail.log',
-            json_encode(['from' => $from, 'to' => $to, 'subject' => $subject, 'body' => $body], JSON_UNESCAPED_UNICODE) . "\n",
+            json_encode(['from' => $from, 'to' => $to, 'replyTo' => $replyTo, 'subject' => $subject, 'body' => $body], JSON_UNESCAPED_UNICODE) . "\n",
             FILE_APPEND | LOCK_EX
         );
         return;
     }
     $smtp = active_smtp(); // panel (Ayarlar > E-posta) → config.php 'smtp' → yok
     if ($smtp !== null) {
-        smtp_send($smtp, $from !== '' ? $from : (string) ($smtp['user'] ?? ''), $to, $subject, $body);
+        smtp_send($smtp, $from !== '' ? $from : (string) ($smtp['user'] ?? ''), $to, $subject, $body, $replyTo);
         return;
     }
-    php_mail_send($from, $to, $subject, $body);
+    php_mail_send($from, $to, $subject, $body, $replyTo);
 }
 
 function encode_header(string $text): string
@@ -41,10 +41,10 @@ function encode_header(string $text): string
     return '=?UTF-8?B?' . base64_encode($text) . '?=';
 }
 
-function message_headers(string $from, string $to, string $subject): array
+function message_headers(string $from, string $to, string $subject, string $replyTo = ''): array
 {
     $domain = substr(strrchr($from, '@') ?: '@localhost', 1);
-    return [
+    $headers = [
         'Date: ' . date('r'),
         'From: ' . encode_header(MAIL_FROM_NAME) . " <{$from}>",
         "To: <{$to}>",
@@ -54,10 +54,14 @@ function message_headers(string $from, string $to, string $subject): array
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
     ];
+    if ($replyTo !== '') {
+        $headers[] = "Reply-To: <{$replyTo}>"; // müşteri yanıtlarsa noreply'a değil buraya
+    }
+    return $headers;
 }
 
 /** @throws RuntimeException */
-function php_mail_send(string $from, string $to, string $subject, string $body): void
+function php_mail_send(string $from, string $to, string $subject, string $body, string $replyTo = ''): void
 {
     if (!function_exists('mail')) {
         throw new RuntimeException('Bu sunucuda PHP mail() kapalı. Panelde Ayarlar > E-posta bölümünden SMTP ayarlarını girin.');
@@ -65,6 +69,9 @@ function php_mail_send(string $from, string $to, string $subject, string $body):
     $headers = ['MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64'];
     if ($from !== '') {
         $headers[] = 'From: ' . encode_header(MAIL_FROM_NAME) . " <{$from}>";
+    }
+    if ($replyTo !== '') {
+        $headers[] = "Reply-To: <{$replyTo}>";
     }
     try {
         $ok = mail($to, encode_header($subject), chunk_split(base64_encode($body)), implode("\r\n", $headers), $from !== '' ? '-f' . $from : '');
@@ -77,7 +84,7 @@ function php_mail_send(string $from, string $to, string $subject, string $body):
 }
 
 /** @throws RuntimeException */
-function smtp_send(array $smtp, string $from, string $to, string $subject, string $body): void
+function smtp_send(array $smtp, string $from, string $to, string $subject, string $body, string $replyTo = ''): void
 {
     $host = (string) $smtp['host'];
     $port = (int) ($smtp['port'] ?? 465);
@@ -146,7 +153,7 @@ function smtp_send(array $smtp, string $from, string $to, string $subject, strin
         $command("RCPT TO:<{$to}>", [250, 251], 'alıcı (RCPT TO)');
         $command('DATA', [354], 'DATA');
         // base64 gövde satırları '.' ile başlayamaz; nokta kaçışı gerekmez
-        $message = implode("\r\n", message_headers($from, $to, $subject)) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
+        $message = implode("\r\n", message_headers($from, $to, $subject, $replyTo)) . "\r\n\r\n" . rtrim(chunk_split(base64_encode($body), 76, "\r\n"));
         fwrite($socket, $message . "\r\n.\r\n");
         $expect([250], 'gönderim');
         fwrite($socket, "QUIT\r\n");

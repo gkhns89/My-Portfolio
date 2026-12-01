@@ -78,6 +78,9 @@ export const api = {
     (await request(`/quotes/${id}`, { method: "POST", body: data, csrfToken })).data.quote,
   newQuoteCode: async (id, csrfToken) =>
     (await request(`/quotes/${id}/code`, { method: "POST", body: {}, csrfToken })).data.code,
+  // { to, code? | newCode? } → { quote, code } (code yalnız newCode ile döner)
+  sendQuote: async (id, body, csrfToken) =>
+    (await request(`/quotes/${id}/send`, { method: "POST", body, csrfToken })).data,
   deleteQuote: (id, csrfToken) => request(`/quotes/${id}/delete`, { method: "POST", body: {}, csrfToken }),
   quoteSettings: async () => (await request("/quotes/settings")).data.settings,
   saveQuoteSettings: async (settings, csrfToken) =>

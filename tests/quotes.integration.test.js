@@ -175,6 +175,85 @@ describe.skipIf(!phpAvailable)("Teklif API'si", () => {
     expect((await admin.request(`/api/quotes/${created.quote.id}/delete`, { method: "POST", json: {}, withCsrf: true })).status).toBe(200);
     expect((await admin.request(`/api/quotes/${created.quote.id}`)).status).toBe(404);
     expect((await visitor.request(`/api/q/${created.quote.token}/unlock`, { method: "POST", json: { code: created.code } })).status).toBe(404);
+
+    // Silinen teklifin numarası (müşteriye gitmiş olabilir) yeniden verilmez
+    const deletedNumber = Number(created.quote.number.split("-").at(-1));
+    const next = (await admin.request("/api/quotes", { method: "POST", json: {}, withCsrf: true })).body.quote;
+    expect(Number(next.number.split("-").at(-1))).toBe(deletedNumber + 1);
+    const numbers = (await admin.request("/api/quotes")).body.items.map((item) => item.number);
+    expect(new Set(numbers).size).toBe(numbers.length);
+  });
+
+  test("teklif müşteriye e-postayla gönderilir: mevcut kodla, yalnız linkle ya da yeni kodla", async () => {
+    const created = (await admin.request("/api/quotes", { method: "POST", json: {}, withCsrf: true })).body;
+    const { id, token } = created.quote;
+    const send = (json) => admin.request(`/api/quotes/${id}/send`, { method: "POST", json, withCsrf: true });
+    const to = "musteri@ornek.test";
+
+    expect((await send({ to, code: created.code })).body.error).toBe("not_published"); // taslak
+    await save(id, publish(created.quote.data, {
+      title: "Bakım Teklifi",
+      client: { name: "Örnek Firma", contactName: "Ayşe Hanım", email: to },
+      provider: { name: "Gökhan Şişman – G.Codes", email: "dev@ornek.test" },
+    }));
+    expect((await send({ to: "gecersiz", code: created.code })).body.error).toBe("invalid_recipient");
+    expect((await send({ to, code: "AAAA-AAAA-AAAA" })).body.error).toBe("invalid_code");
+    expect((await visitor.request(`/api/quotes/${id}/send`, { method: "POST", json: { to } })).status).toBe(401);
+
+    // 1) Panelde görünen kodla
+    const withCode = await send({ to, code: created.code });
+    expect(withCode.status).toBe(200);
+    expect(withCode.body.code).toBeNull();
+    let mail = api.mailLog().at(-1);
+    expect(mail).toMatchObject({ to, replyTo: "dev@ornek.test" });
+    expect(mail.subject).toBe(`Bakım Teklifi — fiyat teklifi (${created.quote.number})`);
+    expect(mail.body).toContain("Merhaba Ayşe Hanım,");
+    expect(mail.body).toContain(`/teklif/${token}`);
+    expect(mail.body).toContain(`Erişim kodu: ${created.code}`);
+
+    // 2) Yalnız link
+    await send({ to });
+    mail = api.mailLog().at(-1);
+    expect(mail.body).not.toContain("Erişim kodu:");
+    expect(mail.body).toContain("Erişim kodunu ayrıca ileteceğim.");
+
+    // 3) Yeni kodla: eski kod geçersiz, yeni kod e-postada ve yanıtta
+    const renewed = await send({ to, newCode: true });
+    const newCode = renewed.body.code;
+    expect(newCode).toMatch(/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+    expect(api.mailLog().at(-1).body).toContain(`Erişim kodu: ${newCode}`);
+    expect((await visitor.request(`/api/q/${token}/unlock`, { method: "POST", json: { code: created.code } })).status).toBe(401);
+    expect((await visitor.request(`/api/q/${token}/unlock`, { method: "POST", json: { code: newCode } })).status).toBe(200);
+
+    // Gönderim kaydı panelde görünür; e-postada kod olup olmadığı tutulur, kodun kendisi tutulmaz
+    const full = (await admin.request(`/api/quotes/${id}`)).body.quote;
+    expect(full.sent.map((entry) => entry.withCode)).toEqual([true, false, true]);
+    expect(JSON.stringify(full)).not.toContain(newCode);
+  });
+
+  test("e-posta gönderilemezse yeni kod kaydedilmez (eski kod çalışmaya devam eder)", async () => {
+    const created = (await admin.request("/api/quotes", { method: "POST", json: {}, withCsrf: true })).body;
+    await save(created.quote.id, publish(created.quote.data));
+    api.writeConfig("'smtp' => ['host' => '127.0.0.1', 'port' => 1, 'secure' => 'none', 'user' => 'x@ornek.test', 'pass' => 'y']");
+    try {
+      const failed = await admin.request(`/api/quotes/${created.quote.id}/send`, {
+        method: "POST",
+        json: { to: "musteri@ornek.test", newCode: true },
+        withCsrf: true,
+      });
+      expect(failed.status).toBe(422);
+      expect(failed.body.error).toBe("mail_failed");
+    } finally {
+      api.writeConfig();
+    }
+    const unlock = await visitor.request(`/api/q/${created.quote.token}/unlock`, { method: "POST", json: { code: created.code } });
+    expect(unlock.status).toBe(200);
+  }, 20000);
+
+  test("bildirim e-postalarında teklifi panelde açan link var", () => {
+    const mails = api.mailLog().filter((mail) => /Teklif (açıldı|kabul edildi)/.test(mail.subject));
+    expect(mails.length).toBeGreaterThanOrEqual(2);
+    for (const mail of mails) expect(mail.body).toMatch(/Panelde aç: https?:\/\/[^/]+\/admin\/teklifler\/q_[a-f0-9]{12}/);
   });
 
   test("geçersiz kimlik ve yanlış yöntem", async () => {

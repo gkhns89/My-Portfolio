@@ -5,21 +5,9 @@ import { KIND_LABELS, KIND_SUFFIX, RichText, formatDateTime, formatDay, formatMo
 
 const has = (value) => (Array.isArray(value) ? value.length > 0 : Boolean(value && String(value).trim()));
 
-function Logo() {
-  return (
-    <div className="flex items-center gap-2">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" className="h-9 w-9" aria-hidden="true">
-        <path
-          fill="#1e87b4"
-          d="M1003.8514,173.174C905.3471,82.2173,775.2055,26.8712,632.4968,26.8712c-307.37,0-556.5426,256.6343-556.5426,573.2091,0,261.247,169.6977,481.65,401.7474,550.7183Z"
-        />
-        <polygon fill="#82a1aa" points="1124.046 1173.129 609.642 1173.129 893.395 651.922 1124.042 651.922 1124.046 1173.129" />
-      </svg>
-      <span className="text-xl font-semibold text-brand-charcoal">
-        G<span className="text-brand">.</span>Codes
-      </span>
-    </div>
-  );
+// Yazılı logo (public/assets/g-codes-logo.svg — Logo Assets/g-codes_logo.svg kırpılmış hali)
+export function Logo({ className = "h-10 w-auto" }) {
+  return <img src="/assets/g-codes-logo.svg" alt="G.Codes" className={className} width="684" height="227" />;
 }
 
 function Section({ title, children }) {
