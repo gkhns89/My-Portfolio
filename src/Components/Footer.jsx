@@ -6,8 +6,8 @@ const Footer = () => {
   const { site, footer } = content;
 
   return (
-    <div className="bg-brand-paper dark:bg-brand-abyss w-full px-[8%]">
-      <div className="max-w-[1440px] my-0 mx-auto">
+    <div className="bg-brand-paper dark:bg-brand-abyss w-full">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div>
           <h2 className="max-w-[540px] dark:text-[#AEBCCF] text-[#1F2937] text-2xl sm:text-3xl lg:text-5xl leading-tight font-semibold pt-32 pb-20 max-[640px]:pt-20 max-[640px]:pb-12">
             {t(footer.title)}

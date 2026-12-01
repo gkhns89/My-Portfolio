@@ -1,9 +1,15 @@
 @reference "./index.css";
 
+/* Tema düğmesi: eski kaydırmalı güneş/ay animasyonu (yazısız). Ölçüler dil seçiciyle
+   simetrik: ikisi de 72x32. Hilal, güneşin üstüne kayan gölge daireyle oluşur. */
 .radio-btn {
-  width: 55px;
-  height: 24px;
-  padding: 1px;
+  --toggle-w: 72px;
+  --toggle-h: 32px;
+  --toggle-pad: 3px;
+  --knob: calc(var(--toggle-h) - 2 * var(--toggle-pad));
+  width: var(--toggle-w);
+  height: var(--toggle-h);
+  padding: var(--toggle-pad);
   background-color: #1e87b4;
   border-radius: 100px;
   overflow: hidden;
@@ -14,12 +20,14 @@
 
 .dark .radio-btn {
   background-color: #2a3033;
+  /* Koyu zeminde kaybolmasın: dil seçicinin çerçevesiyle aynı (brand-slate %50) */
+  box-shadow: inset 0 0 0 1px rgb(130 161 170 / 0.5);
   transition: all 1s;
 }
 .radio-btn .radio-inner {
   position: relative;
-  width: 22px;
-  height: 22px;
+  width: var(--knob);
+  height: var(--knob);
   background-color: #ffe86e;
   border-radius: 50%;
   transition: all 1s;
@@ -39,16 +47,21 @@
 }
 
 .radio-btn .radio-inner.active {
-  transform: translateX(calc(55px - 20px));
+  transform: translateX(calc(var(--toggle-w) - 2 * var(--toggle-pad) - var(--knob)));
 }
 .radio-btn .radio-inner.active::before {
   background-color: #2a3033;
-  left: -10px;
+  left: -45%;
   transform: scale(1);
 }
 
+/* Başlıktaki E-Posta: çerçeveli ve 40px — dolu ana düğme hero'da; başlıkta ikinci bir
+   parlak blok satırın ritmini bozuyordu (yükseklik ölçeği: logo 64 · düğme 40 · kontroller 32) */
 .hireButton {
-  @apply flex items-center justify-between py-[12px] px-[32px] border text-brand-deep border-brand-deep  hover:text-white  hover:bg-brand-deep dark:text-black hover:dark:text-white hover:dark:bg-brand-deep dark:border-[#ffffff] dark:bg-brand-ice  hover:dark:border-brand-deep rounded-md duration-1000;
+  @apply inline-flex h-10 items-center justify-center rounded-md border px-5 font-medium
+    border-brand-deep text-brand-deep hover:bg-brand-deep hover:text-white
+    dark:border-brand-sky/70 dark:text-brand-ice dark:hover:bg-brand-sky dark:hover:text-brand-night
+    duration-300;
 }
 
 .pContainer {

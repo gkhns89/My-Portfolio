@@ -39,12 +39,15 @@ function HomePage({ darkMode, toggleDarkMode }) {
 
   return (
     <>
-      <div className="w-full my-0 mx-auto pt-[2%] px-[8%] font-normal dark:text-[#ffffff] dark:bg-brand-night text-[#6B7280] duration-1000">
-        <Header toggle={!darkMode} setToggle={toggleDarkMode} />
-        <Hero />
-        <Skills />
-        <Profile />
-        <Projects />
+      <div className="w-full font-normal dark:text-[#ffffff] dark:bg-brand-night text-[#6B7280] duration-1000">
+        {/* Ortak içerik kabı: geniş ekranlarda içerik yayılmasın (Footer da aynı genişlikte) */}
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Header toggle={!darkMode} setToggle={toggleDarkMode} />
+          <Hero />
+          <Skills />
+          <Profile />
+          <Projects />
+        </div>
       </div>
       <Footer />
     </>

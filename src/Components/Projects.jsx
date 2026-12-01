@@ -9,8 +9,8 @@ const Projects = () => {
   const { projects } = content;
 
   return (
-    <div id="projects">
-      <h1 className="text-5xl font-semibold text-[#1f2937] dark:text-[#AEBCCF]">
+    <div id="projects" className="scroll-mt-6">
+      <h1 className="text-4xl sm:text-5xl font-semibold text-[#1f2937] dark:text-[#AEBCCF]">
         {t(projects.title)}
       </h1>
       <div className="pContainer">

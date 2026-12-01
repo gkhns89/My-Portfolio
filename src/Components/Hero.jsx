@@ -6,16 +6,17 @@ const Hero = () => {
   const { content, t } = useContent();
   const { site, hero } = content;
   return (
-    <div id="hero" className="mt-20">
+    <div id="hero" className="mt-10 sm:mt-14 lg:mt-20">
       <p className="flex items-center justify-center text-xl font-medium text-brand-deep dark:text-brand-sky before:bg-brand-deep dark:before:bg-brand-sky before:h-[1px] before:flex-1 after:h-[1px] after:flex-[6] after:max-[640px]:bg-brand-deep dark:after:max-[640px]:bg-brand-sky after:max-[640px]:flex-[1] after:max-[640px]:duration-1000 after:duration-1000">
         <span className="bg-none mx-4">{site.name}</span>
       </p>
-      <div className="flex justify-between gap-8 max-[1024px]:flex-col-reverse">
-        <div>
-          <h1 className="py-10 px-0 text-5xl sm:text-6xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold text-[#1F2937] dark:text-[#AEBCCF]">
+      {/* Mobilde illüstrasyon üstte (küçük), lg+ iki sütun: metin solda, illüstrasyon sağda dikey ortalı */}
+      <div className="grid items-center gap-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
+        <div className="order-2 lg:order-1">
+          <h1 className="pt-4 pb-6 lg:pt-8 lg:pb-8 text-4xl sm:text-6xl lg:text-5xl xl:text-6xl font-bold leading-tight text-[#1F2937] dark:text-[#AEBCCF]">
             {t(hero.title)}
           </h1>
-          <p className="max-w-lg pb-10">{t(hero.intro)}</p>
+          <p className="max-w-xl pb-8 lg:pb-10">{t(hero.intro)}</p>
           <div className="flex justify-start max-[640px]:flex-col gap-4 ">
             <a
               className="flex justify-center items-center  max-h-[52px] max-[640px]:w-full min-w-[139px] py-[12px] px-[20px] border border-brand-deep dark:border-[#ffffff] hover:dark:border-brand-deep  rounded-md text-white dark:text-black hover:dark:text-white bg-brand-deep dark:bg-brand-ice  hover:bg-white hover:dark:bg-brand-deep hover:text-brand-deep duration-1000"
@@ -65,7 +66,7 @@ const Hero = () => {
             </a>
           </div>
         </div>
-        <div className="w-full max-w-[560px] shrink-0 mx-auto mt-10 lg:w-[45%] lg:mx-0 lg:mb-auto">
+        <div className="order-1 lg:order-2 mx-auto w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[480px] lg:mr-0">
           <HeroArt />
         </div>
       </div>

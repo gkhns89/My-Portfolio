@@ -46,15 +46,17 @@ test("ana sayfa tüm bölümleriyle render edilir", async () => {
 
 test("dil düğmesi İngilizceye geçirir", async () => {
   renderApp();
-  fireEvent.click(screen.getByRole("button", { name: "ENGLISH" }));
+  fireEvent.click(screen.getByRole("button", { name: "English" }));
+  expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
   expect(await screen.findByRole("heading", { name: "Skills" })).toBeInTheDocument();
 });
 
 test("tema düğmesi koyu/açık modu değiştirir", () => {
   localStorage.setItem("theme", JSON.stringify("light"));
-  const { container } = renderApp();
+  renderApp();
   expect(document.documentElement).not.toHaveClass("dark");
-  fireEvent.click(container.querySelector(".radio-btn"));
+  // Eski kaydırmalı düğme; etiket (ekran okuyucu) yapılacak işi söyler
+  fireEvent.click(screen.getByRole("button", { name: site.ui.tr.theme.switchToDark }));
   expect(document.documentElement).toHaveClass("dark");
   expect(localStorage.getItem("theme")).toBe(JSON.stringify("dark"));
 });

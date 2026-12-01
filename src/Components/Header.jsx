@@ -1,89 +1,100 @@
 import { useNavigate } from "react-router-dom";
 import { useContent } from "../content/ContentContext";
 
+const LANGUAGE_NAMES = { tr: "Türkçe", en: "English" };
+
 const Header = (props) => {
   const { content, locale, setLocale, ui } = useContent();
   const { toggle, setToggle } = props;
   const navigate = useNavigate();
 
-  // İki dil var: düğme her zaman diğer dile geçirir
-  const switchLanguage = () => {
-    const next = content.locales.find((l) => l !== locale) ?? content.defaultLocale;
+  const changeLanguage = (next) => {
     setLocale(next);
     document.documentElement.lang = next;
   };
 
+  // toggle = açık tema aktif. Simge aktif modu gösterir; etiket (ekran okuyucu/ipucu) yapılacak işi söyler
   const themeLabel = toggle ? ui.theme.switchToDark : ui.theme.switchToLight;
 
+  const navLink = "hover:text-brand-deep dark:text-[#9ca3af] dark:hover:text-white";
+
   return (
-    <header>
-      <div className="text-[0.938rem] max-[640px]:text-xs font-bold pt-8 flex flex-wrap justify-end max-[640px]:justify-center items-center gap-[0.65rem]">
+    // Mobil: 1. satır logo + dil/tema, 2. satır menü + E-Posta. md+: hepsi tek satır.
+    <header className="pt-6 md:pt-8">
+      <nav className="flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
         <button
           type="button"
-          className={toggle ? "radio-btn bg" : "radio-btn"}
-          onClick={setToggle}
-          aria-label={themeLabel}
+          onClick={() => navigate("/")}
+          aria-label="G.Codes"
+          className="order-1 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-brand-mist dark:bg-brand-panel duration-1000"
         >
-          <div className={toggle ? "radio-inner active" : "radio-inner"}></div>
+          {/* G.Codes ikonu (Logo Assets/aacc_g-codes_icon.svg) */}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" className="w-8 h-8 md:w-9 md:h-9" aria-hidden="true">
+            <path
+              fill="#1e87b4"
+              d="M1003.8514,173.174C905.3471,82.2173,775.2055,26.8712,632.4968,26.8712c-307.37,0-556.5426,256.6343-556.5426,573.2091,0,261.247,169.6977,481.65,401.7474,550.7183Z"
+            />
+            <polygon
+              fill="#82a1aa"
+              points="1124.046 1173.129 609.642 1173.129 893.395 651.922 1124.042 651.922 1124.046 1173.129"
+            />
+          </svg>
         </button>
-        <span className="whitespace-nowrap dark:text-[#777777]">
-          {themeLabel}
-        </span>
-        <span>|</span>
-        <div className="whitespace-nowrap dark:text-[#777777]">
-          <button
-            className="text-brand-deep dark:text-brand-sky"
-            onClick={switchLanguage}
-          >
-            {ui.languageSwitch.label}
-          </button>
-          {ui.languageSwitch.suffix}
-        </div>
-      </div>
-      <nav className="mt-8 flex justify-between max-[640px]:flex-col max-[640px]:gap-4 items-center">
-        <div>
+
+        {/* Dil (TR | EN) ve tema (güneş/ay): yazısız, sade kontroller */}
+        <div className="order-2 md:order-3 flex items-center gap-3 md:border-l md:border-brand-slate/30 md:pl-8">
+          <div className="flex h-8 w-[72px] items-center rounded-full border border-brand-slate/50 p-[2px] text-xs font-bold">
+            {content.locales.map((code) => {
+              const active = code === locale;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  onClick={() => changeLanguage(code)}
+                  aria-pressed={active}
+                  aria-label={LANGUAGE_NAMES[code] ?? code}
+                  title={LANGUAGE_NAMES[code] ?? code}
+                  className={`flex h-full flex-1 items-center justify-center rounded-full tracking-wide duration-300 ${
+                    active
+                      ? "bg-brand-deep text-white dark:bg-brand-sky dark:text-brand-night"
+                      : "text-brand-charcoal hover:text-brand-deep dark:text-[#9ca3af] dark:hover:text-white"
+                  }`}
+                >
+                  {code.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+          {/* Eski kaydırmalı güneş/ay düğmesi; etiket yalnız ekran okuyucu ve ipucu için */}
           <button
             type="button"
-            onClick={() => navigate("/")}
-            aria-label="G.Codes"
-            className="flex items-center justify-center w-16 h-16 rounded-full bg-brand-mist dark:bg-brand-panel duration-1000"
+            className={toggle ? "radio-btn bg" : "radio-btn"}
+            onClick={setToggle}
+            aria-label={themeLabel}
+            title={themeLabel}
           >
-            {/* G.codes ikonu (Logo Assets/aacc_g-codes_icon.svg) */}
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" className="w-9 h-9">
-              <path
-                fill="#1e87b4"
-                d="M1003.8514,173.174C905.3471,82.2173,775.2055,26.8712,632.4968,26.8712c-307.37,0-556.5426,256.6343-556.5426,573.2091,0,261.247,169.6977,481.65,401.7474,550.7183Z"
-              />
-              <polygon
-                fill="#82a1aa"
-                points="1124.046 1173.129 609.642 1173.129 893.395 651.922 1124.042 651.922 1124.046 1173.129"
-              />
-            </svg>
+            <div className={toggle ? "radio-inner active" : "radio-inner"}></div>
           </button>
         </div>
-        <div className="ml-4">
-          <ul className="text-lg font-medium flex flex-row gap-8 max-[640px]:gap-4 items-center max-[640px]:flex-wrap max-[640px]:justify-center">
-            <li>
-              <a
-                className="hover:text-brand-deep dark:text-[#6B7280] dark:hover:text-white"
-                href="#skills"
-              >
-                {ui.nav.skills}
-              </a>
-            </li>
-            <li>
-              <a
-                className="hover:text-brand-deep dark:text-[#6B7280] dark:hover:text-white"
-                href="#projects"
-              >
-                {ui.nav.projects}
-              </a>
-            </li>
+
+        <ul className="order-3 md:order-2 w-full md:w-auto md:ml-auto flex items-center gap-6 md:gap-8 text-base font-medium">
+          <li>
+            <a className={navLink} href="#skills">
+              {ui.nav.skills}
+            </a>
+          </li>
+          <li>
+            <a className={navLink} href="#projects">
+              {ui.nav.projects}
+            </a>
+          </li>
+          <li className="ml-auto md:ml-0">
             <a className="hireButton" href={`mailto:${content.site.email}`}>
               {ui.nav.hire}
             </a>
-          </ul>
-        </div>
+          </li>
+        </ul>
       </nav>
     </header>
   );
