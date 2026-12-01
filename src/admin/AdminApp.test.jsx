@@ -139,11 +139,13 @@ test("repodaki içerik yayındakinden farklıysa taslağa alınabilir", async ()
     "GET /api/session": () => [200, { authenticated: true, csrfToken: "csrf-123" }],
     "GET /api/content": () => [200, older, { ETag: '"v1"' }],
   });
-  vi.spyOn(window, "confirm").mockReturnValue(true);
   renderAdmin();
 
   fireEvent.click(await screen.findByRole("button", { name: "Repodaki sürümü taslağa al" }));
-  expect(screen.getByRole("status")).toHaveTextContent("Yayınlanmamış değişiklikler var.");
+  // Tarayıcı kutusu değil, panelin onay penceresi
+  const dialog = await screen.findByRole("alertdialog", { name: "Repodaki sürüm taslağa alınsın mı?" });
+  fireEvent.click(within(dialog).getByRole("button", { name: "Taslağa al" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Yayınlanmamış değişiklikler var.");
   fireEvent.click(screen.getByRole("tab", { name: "Projeler" }));
   expect(screen.getByRole("heading", { level: 3, name: /Proje listesi/ })).toHaveTextContent(
     `(${site.projects.items.length})`

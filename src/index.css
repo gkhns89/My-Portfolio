@@ -19,6 +19,21 @@
   --color-brand-abyss: #131719; /* koyu tema footer zemini */
 
   --animate-floating: floating 3s ease-in-out infinite alternate;
+  /* Panel onay penceresi: kareye bağlı değil, oynamasa da son hal tam görünür */
+  --animate-overlay-in: overlay-in 150ms ease-out;
+  --animate-dialog-in: dialog-in 150ms ease-out;
+
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
 
   @keyframes floating {
     from {

@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ApiError, api } from "../api";
+import { useConfirm } from "../ConfirmDialog";
 import QuoteDocument from "../../quotes/QuoteDocument";
 import { KIND_LABELS, formatDateTime } from "../../quotes/format";
 import {
@@ -318,6 +319,7 @@ function QuoteForm({ draft, setDraft }) {
 }
 
 export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRevealed, onDismissCode }) {
+  const confirm = useConfirm();
   const { id } = useParams();
   const navigate = useNavigate();
   const [quote, setQuote] = useState(null);
@@ -413,7 +415,13 @@ export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRe
   };
 
   const renewCode = async () => {
-    if (!window.confirm("Yeni kod oluşturulsun mu? Eski kod ve teklifi açık olan oturumlar hemen geçersiz olur.")) return;
+    const ok = await confirm({
+      title: "Yeni erişim kodu oluşturulsun mu?",
+      message: "Eski kod ve teklifi şu an açık olan oturumlar hemen geçersiz olur. Yeni kodu müşteriye iletmeniz gerekir.",
+      confirmLabel: "Yeni kod oluştur",
+      tone: "danger",
+    });
+    if (!ok) return;
     try {
       onCodeRevealed(quote.id, await api.newQuoteCode(quote.id, csrfToken));
     } catch (error) {
@@ -442,7 +450,13 @@ export default function QuoteEditor({ csrfToken, reportError, revealed, onCodeRe
   };
 
   const remove = async () => {
-    if (!window.confirm(`${quote.number} silinsin mi? Link çalışmaz hale gelir; bu işlem geri alınamaz.`)) return;
+    const ok = await confirm({
+      title: `${quote.number} silinsin mi?`,
+      message: "Teklif linki çalışmaz hale gelir. Bu işlem geri alınamaz.",
+      confirmLabel: "Teklifi sil",
+      tone: "danger",
+    });
+    if (!ok) return;
     try {
       await api.deleteQuote(quote.id, csrfToken);
       toast.success("Teklif silindi.");

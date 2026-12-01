@@ -1,5 +1,6 @@
 // Teklif formlarının küçük yapı taşları.
 import React, { useEffect, useId, useState } from "react";
+import { useConfirm } from "../ConfirmDialog";
 
 export const inputClass =
   "w-full rounded-md border border-brand-slate/60 bg-white px-3 py-2 text-[#1F2937] focus:outline-2 focus:outline-brand dark:bg-brand-panel dark:text-white disabled:opacity-60";
@@ -116,6 +117,16 @@ export function LinesField({ label, hint = "Her satıra bir madde. **kalın** ya
 
 /** Ekle / sil / yukarı-aşağı taşı ile düzenlenen liste. */
 export function ListEditor({ items = [], onChange, renderItem, createItem, addLabel, itemTitle, max = 50 }) {
+  const confirm = useConfirm();
+  const removeAt = async (index) => {
+    const ok = await confirm({
+      title: `“${itemTitle(items[index], index)}” silinsin mi?`,
+      message: "Kaydedene kadar teklif değişmez.",
+      confirmLabel: "Sil",
+      tone: "danger",
+    });
+    if (ok) onChange(items.filter((_, i) => i !== index));
+  };
   const update = (index, next) => onChange(items.map((item, i) => (i === index ? next : item)));
   const move = (index, delta) => {
     const next = [...items];
@@ -145,7 +156,7 @@ export function ListEditor({ items = [], onChange, renderItem, createItem, addLa
               <button
                 type="button"
                 className={`${smallButton} text-red-700 dark:text-red-300`}
-                onClick={() => onChange(items.filter((_, i) => i !== index))}
+                onClick={() => removeAt(index)}
               >
                 Sil
               </button>

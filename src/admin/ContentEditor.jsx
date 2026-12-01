@@ -3,6 +3,7 @@ import { toast } from "react-toastify";
 import bundledContent from "../content/site.json";
 import { writeContentCache } from "../content/ContentContext";
 import { ApiError, api } from "./api";
+import { useConfirm } from "./ConfirmDialog";
 import { ObjectField } from "./SchemaField";
 import { SECTIONS, countErrors, schema, validateContent } from "./schemaUtils";
 
@@ -15,6 +16,7 @@ const formatDate = (iso) =>
   new Date(iso).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
 
 export default function ContentEditor({ csrfToken, onUnauthorized }) {
+  const confirm = useConfirm();
   const [loadState, setLoadState] = useState({ status: "loading" });
   const [draft, setDraft] = useState(null);
   const [saved, setSaved] = useState(null); // son yayınlanan içeriğin JSON metni
@@ -115,15 +117,26 @@ export default function ContentEditor({ csrfToken, onUnauthorized }) {
   // eklenen içerik (ör. yeni projeler) panelden incelenip yayınlanabilsin
   const bundledJson = useMemo(() => JSON.stringify(bundledContent), []);
   const bundledDiffers = published && saved !== bundledJson;
-  const loadBundled = () => {
-    const message = dirty
-      ? "Yayınlanmamış değişiklikleriniz kaybolacak. Repodaki sürüm taslağa alınsın mı?"
-      : "Repodaki sürüm taslağa alınsın mı? İnceleyip \"Yayınla\"ya basana kadar sitede değişiklik olmaz.";
-    if (window.confirm(message)) setDraft(structuredClone(bundledContent));
+  const loadBundled = async () => {
+    const ok = await confirm({
+      title: "Repodaki sürüm taslağa alınsın mı?",
+      message: dirty
+        ? "Yayınlanmamış değişiklikleriniz kaybolacak."
+        : "İnceleyip “Yayınla”ya basana kadar sitede değişiklik olmaz.",
+      confirmLabel: "Taslağa al",
+      tone: dirty ? "danger" : "default",
+    });
+    if (ok) setDraft(structuredClone(bundledContent));
   };
 
-  const discard = () => {
-    if (window.confirm("Yayınlanmamış tüm değişiklikler silinsin mi?")) setDraft(JSON.parse(saved));
+  const discard = async () => {
+    const ok = await confirm({
+      title: "Değişiklikler silinsin mi?",
+      message: "Yayınlanmamış tüm değişiklikler silinecek ve yayındaki içerik geri gelecek.",
+      confirmLabel: "Değişiklikleri sil",
+      tone: "danger",
+    });
+    if (ok) setDraft(JSON.parse(saved));
   };
 
   const loadHistory = async () => {
@@ -135,8 +148,13 @@ export default function ContentEditor({ csrfToken, onUnauthorized }) {
   };
 
   const restore = async (item) => {
-    if (dirty && !window.confirm("Yayınlanmamış değişiklikleriniz kaybolacak. Devam edilsin mi?")) return;
-    if (!window.confirm(`${formatDate(item.savedAt)} tarihli sürüm geri yüklensin ve yayınlansın mı?`)) return;
+    const ok = await confirm({
+      title: `${formatDate(item.savedAt)} tarihli sürüm geri yüklensin mi?`,
+      message: `Bu sürüm hemen yayınlanır.${dirty ? " Yayınlanmamış değişiklikleriniz kaybolacak." : ""}`,
+      confirmLabel: "Geri yükle ve yayınla",
+      tone: dirty ? "danger" : "default",
+    });
+    if (!ok) return;
     try {
       await api.restore(item.id, csrfToken);
       await load();

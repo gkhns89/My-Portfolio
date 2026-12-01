@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import { api } from "./api";
+import { ConfirmProvider } from "./ConfirmDialog";
 import ContentEditor from "./ContentEditor";
 import LoginForm from "./LoginForm";
 import QuotesAdmin from "./quotes/QuotesAdmin";
@@ -53,6 +54,7 @@ export default function AdminApp() {
   };
 
   return (
+    <ConfirmProvider>
     <div className="min-h-screen bg-brand-paper text-[#1F2937] dark:bg-brand-night dark:text-[#e5e7eb]">
       <header className="border-b border-brand-slate/30 bg-white dark:bg-brand-abyss">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-3">
@@ -123,5 +125,6 @@ export default function AdminApp() {
         )}
       </main>
     </div>
+    </ConfirmProvider>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useConfirm } from "./ConfirmDialog";
 import {
   HIDDEN_KEYS,
   LONG_TEXT_KEYS,
@@ -146,6 +147,7 @@ let keySeed = 0;
 const nextKey = () => `k${keySeed++}`;
 
 function ListField({ name, node, value, onChange, path, ctx }) {
+  const confirm = useConfirm();
   const items = value ?? [];
   const itemNode = resolve(node).items;
   // Kimlik (id) düzenlenebildiği için React anahtarları ayrı tutulur; yoksa yazarken odak kaçar
@@ -165,8 +167,14 @@ function ListField({ name, node, value, onChange, path, ctx }) {
     setKeys(swap(syncedKeys));
     onChange(swap(items));
   };
-  const remove = (index) => {
-    if (!window.confirm(`"${itemTitle(items[index], index)}" silinsin mi?`)) return;
+  const remove = async (index) => {
+    const ok = await confirm({
+      title: `“${itemTitle(items[index], index)}” silinsin mi?`,
+      message: "Öğe listeden kaldırılır; “Yayınla”ya basana kadar sitede değişiklik olmaz.",
+      confirmLabel: "Sil",
+      tone: "danger",
+    });
+    if (!ok) return;
     setKeys(syncedKeys.filter((_, i) => i !== index));
     onChange(items.filter((_, i) => i !== index));
   };
