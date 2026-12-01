@@ -19,7 +19,7 @@ const Projects = () => {
             <div className="rotate-3 transition duration-500 hover:rotate-0">
               {/* Farklı oranlı görseller kartta aynı oranda, üstten kırpılarak gösterilir */}
               <img
-                className="aspect-[16/10] w-full object-cover object-top"
+                className="aspect-16/10 w-full object-cover object-top"
                 src={project.image}
                 alt={t(project.title)}
                 loading="lazy"
