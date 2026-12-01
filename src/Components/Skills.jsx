@@ -6,7 +6,7 @@ const Skills = () => {
   const { skills } = content;
 
   return (
-    <div id="skills" className="mt-20 lg:mt-28 scroll-mt-6">
+    <div id="skills" className="mt-10 lg:mt-14 scroll-mt-6">
       <h1 className="text-4xl sm:text-5xl text-[#1f2937] dark:text-[#AEBCCF] font-semibold">
         {t(skills.title)}
       </h1>

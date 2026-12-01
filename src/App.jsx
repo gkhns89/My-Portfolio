@@ -11,6 +11,7 @@ import Skills from "./Components/Skills";
 import Profile from "./Components/Profile";
 import Projects from "./Components/Projects";
 import Footer from "./Components/Footer";
+import Wave from "./Components/Wave";
 import { useContent } from "./content/ContentContext";
 
 // Yönetim paneli ayrı chunk: ziyaretçiler indirmez
@@ -40,10 +41,16 @@ function HomePage({ darkMode, toggleDarkMode }) {
   return (
     <>
       <div className="w-full font-normal dark:text-[#ffffff] dark:bg-brand-night text-[#6B7280] duration-1000">
-        {/* Ortak içerik kabı: geniş ekranlarda içerik yayılmasın (Footer da aynı genişlikte) */}
+        {/* Üst bant (Footer ile aynı ton) dalgayla içeriğe açılır; sayfa iki uçta aynı renkle kapanır */}
+        <div className="bg-brand-paper dark:bg-brand-abyss duration-1000">
+          {/* Ortak içerik kabı: geniş ekranlarda içerik yayılmasın (Footer da aynı genişlikte) */}
+          <div className="mx-auto max-w-6xl px-5 pb-8 sm:px-8 lg:pb-12">
+            <Header toggle={!darkMode} setToggle={toggleDarkMode} />
+            <Hero />
+          </div>
+        </div>
+        <Wave className="text-brand-paper dark:text-brand-abyss" />
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Header toggle={!darkMode} setToggle={toggleDarkMode} />
-          <Hero />
           <Skills />
           <Profile />
           <Projects />
