@@ -228,7 +228,7 @@ function QuoteForm({ draft, setDraft }) {
         </div>
         <TextArea label="Garanti notu" value={draft.warrantyNote} onChange={set("warrantyNote")} rows={2} />
         <LinesField label="Genel koşullar" value={draft.terms ?? []} onChange={set("terms")} />
-        <LinesField label="Neden G.codes?" value={draft.whyUs ?? []} onChange={set("whyUs")} />
+        <LinesField label="Neden G.Codes?" value={draft.whyUs ?? []} onChange={set("whyUs")} />
       </Panel>
 
       <Panel title="Hazırlayan">

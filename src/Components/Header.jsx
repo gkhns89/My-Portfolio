@@ -45,7 +45,7 @@ const Header = (props) => {
           <button
             type="button"
             onClick={() => navigate("/")}
-            aria-label="G.codes"
+            aria-label="G.Codes"
             className="flex items-center justify-center w-16 h-16 rounded-full bg-brand-mist dark:bg-brand-panel duration-1000"
           >
             {/* G.codes ikonu (Logo Assets/aacc_g-codes_icon.svg) */}

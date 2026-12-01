@@ -71,8 +71,8 @@
       "en": "Creative thinker Minimalism lover"
     },
     "intro": {
-      "tr": "Merhaba, ben Gökhan. G.codes adıyla işletmeler için web uygulamaları, SaaS ürünleri ve entegrasyonlar geliştiriyorum. Fikri birlikte netleştirip tasarımdan canlıya alıp bakımına kadar tek elden yürütüyorum. Yeni bir proje için konuşalım!",
-      "en": "Hi, I'm Gökhan. Under the G.codes name I build web applications, SaaS products and integrations for businesses — from shaping the idea and design to launch and ongoing maintenance. Let's talk about your next project!"
+      "tr": "Merhaba, ben Gökhan. G.Codes adıyla işletmeler için web uygulamaları, SaaS ürünleri ve entegrasyonlar geliştiriyorum. Fikri birlikte netleştirip tasarımdan canlıya alıp bakımına kadar tek elden yürütüyorum. Yeni bir proje için konuşalım!",
+      "en": "Hi, I'm Gökhan. Under the G.Codes name I build web applications, SaaS products and integrations for businesses — from shaping the idea and design to launch and ongoing maintenance. Let's talk about your next project!"
     },
     "hireButton": {
       "tr": "E-Posta",
@@ -169,8 +169,8 @@
       }
     ],
     "about": {
-      "tr": "2015'te Bilgisayar Mühendisliği'nden mezun oldum. Bir yıl yazılım geliştirdikten sonra birkaç yıl BT yöneticisi olarak çalıştım ve işletmelerin teknolojiyle yaşadığı sorunları içeriden gördüm. Ardından asıl tutkum olan yazılım geliştirmeye döndüm, Workintech Full Stack programını (1000+ saat, ~80 proje) tamamladım. Bugün G.codes adıyla firmalara ürün geliştiriyorum. Gerçek bir iş problemini çözen, sade ve uzun ömürlü yazılımları seviyorum.",
-      "en": "I graduated in Computer Engineering in 2015. After a year as a software developer I spent several years as an IT manager, seeing first-hand the technology problems businesses face. I then returned to my real passion, software development, and completed Workintech's Full Stack program (1,000+ hours, ~80 projects). Today I build products for companies under the G.codes name. I like software that solves a real business problem and stays simple and maintainable."
+      "tr": "2015'te Bilgisayar Mühendisliği'nden mezun oldum. Bir yıl yazılım geliştirdikten sonra birkaç yıl BT yöneticisi olarak çalıştım ve işletmelerin teknolojiyle yaşadığı sorunları içeriden gördüm. Ardından asıl tutkum olan yazılım geliştirmeye döndüm, Workintech Full Stack programını (1000+ saat, ~80 proje) tamamladım. Bugün G.Codes adıyla firmalara ürün geliştiriyorum. Gerçek bir iş problemini çözen, sade ve uzun ömürlü yazılımları seviyorum.",
+      "en": "I graduated in Computer Engineering in 2015. After a year as a software developer I spent several years as an IT manager, seeing first-hand the technology problems businesses face. I then returned to my real passion, software development, and completed Workintech's Full Stack program (1,000+ hours, ~80 projects). Today I build products for companies under the G.Codes name. I like software that solves a real business problem and stays simple and maintainable."
     }
   },
   "projects": {

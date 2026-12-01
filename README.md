@@ -121,4 +121,4 @@ When adding a field or section:
 ## Credits
 
 The hero animation is adapted from a [LottieFiles](https://lottiefiles.com) animation: recoloured, with
-its background removed and the G.codes logo placed on the laptop.
+its background removed and the G.Codes logo placed on the laptop.

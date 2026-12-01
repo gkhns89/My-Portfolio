@@ -51,7 +51,7 @@ function Card({ children }) {
           />
           <polygon fill="#82a1aa" points="1124.046 1173.129 609.642 1173.129 893.395 651.922 1124.042 651.922 1124.046 1173.129" />
         </svg>
-        <span className="text-lg font-semibold text-brand-charcoal">G.codes</span>
+        <span className="text-lg font-semibold text-brand-charcoal">G.Codes</span>
       </div>
       {children}
     </div>
@@ -197,7 +197,7 @@ export default function QuotePage() {
   const [formError, setFormError] = useState("");
 
   const quote = state.quote;
-  usePageHead(quote ? `${quote.number} · ${quote.data.title}` : "Teklif · G.codes");
+  usePageHead(quote ? `${quote.number} · ${quote.data.title}` : "Teklif · G.Codes");
 
   const handleError = useCallback(
     (error) => {

@@ -27,7 +27,7 @@ test("ana sayfa tüm bölümleriyle render edilir", async () => {
   expect(await screen.findByTestId("lottie")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Yetenekler" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Projeler" })).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "G.codes" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "G.Codes" })).toBeInTheDocument();
   expect(screen.queryByText(/Teklif/)).not.toBeInTheDocument();
   // Profil satırları içerikten üretilir
   expect(screen.getByText("Çalışma alanları")).toBeInTheDocument();
