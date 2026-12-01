@@ -30,10 +30,10 @@ export async function startApi() {
     });
   }
   mkdirSync(dataDir, { recursive: true });
-  writeFileSync(
-    join(dataDir, "config.php"),
-    `<?php return ['admin_password_hash' => '${PASSWORD_HASH}', 'mail_transport' => 'log'];`
-  );
+  // extra: config.php dizisine eklenecek PHP (ör. "'smtp' => [...]"); verilmezse e-postalar mail.log'a yazılır
+  const writeConfig = (extra = "'mail_transport' => 'log'") =>
+    writeFileSync(join(dataDir, "config.php"), `<?php return ['admin_password_hash' => '${PASSWORD_HASH}', ${extra}];`);
+  writeConfig();
   for (let i = 0; i < 50; i++) {
     try {
       if ((await fetch(`${base}/api`)).ok) break;
@@ -46,6 +46,7 @@ export async function startApi() {
   return {
     base,
     dataDir,
+    writeConfig,
     mailLog: () => {
       const file = join(dataDir, "mail.log");
       return existsSync(file)

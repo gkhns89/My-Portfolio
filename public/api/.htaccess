@@ -1,5 +1,10 @@
 Options -Indexes
 
+# PHP hata günlüğü (cPanel buraya error_log yazar) dışarıdan okunamaz
+<Files "error_log">
+  Require all denied
+</Files>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # lib/ klasörü doğrudan açılamaz

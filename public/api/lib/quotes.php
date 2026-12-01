@@ -245,32 +245,33 @@ function record_view(object $quote): bool
 
 // ------------------------------------------------------------------ e-posta
 
-/** Bildirim gönderir; başarısızlık isteği düşürmez, günlüğe yazılır. */
-function send_quote_mail(string $subject, string $body): bool
+/**
+ * Bildirim e-postası gönderir (lib/mailer.php).
+ * @throws RuntimeException gönderilemezse (nedeniyle)
+ */
+function deliver_quote_mail(string $subject, string $body): void
 {
     $settings = quote_settings();
     $to = (string) ($settings->notifyEmail ?? '');
     if ($to === '') {
+        throw new RuntimeException('Bildirim e-postası adresi boş.');
+    }
+    deliver_mail(sender_address((string) ($settings->mailFrom ?? '')), $to, $subject, $body);
+}
+
+/** Müşteri işlemlerinde kullanılır: e-posta hatası teklifin açılmasını/kabulünü asla bozmaz. */
+function send_quote_mail(string $subject, string $body): bool
+{
+    if ((string) (quote_settings()->notifyEmail ?? '') === '') {
         return false;
     }
-    if ((config()['mail_transport'] ?? '') === 'log') { // yerel geliştirme / testler
-        file_put_contents(data_dir() . '/mail.log', json_encode(['to' => $to, 'subject' => $subject, 'body' => $body], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+    try {
+        deliver_quote_mail($subject, $body);
         return true;
+    } catch (Throwable $e) {
+        error_log('[api] teklif bildirimi gönderilemedi: ' . $e->getMessage());
+        return false;
     }
-    $from = (string) ($settings->mailFrom ?? '');
-    $headers = [
-        'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
-    ];
-    if ($from !== '') {
-        $headers[] = 'From: G.codes <' . $from . '>';
-    }
-    $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
-    if (!$ok) {
-        error_log('[api] teklif bildirimi gönderilemedi: ' . $subject);
-    }
-    return $ok;
 }
 
 function quote_link(object $quote): string
@@ -405,8 +406,12 @@ function handle_quote_test_mail(): void
     if ((string) (quote_settings()->notifyEmail ?? '') === '') {
         fail(422, 'no_recipient', 'Önce bildirim e-postası adresini kaydedin.');
     }
-    if (!send_quote_mail('G.codes teklif bildirimi — deneme', "Bu bir deneme e-postasıdır. Teklif bildirimleri bu adrese gelecek.\n")) {
-        fail(502, 'mail_failed', 'E-posta gönderilemedi. Sunucunun e-posta ayarlarını ve gönderen adresi kontrol edin.');
+    try {
+        deliver_quote_mail('G.Codes teklif bildirimi — deneme', "Bu bir deneme e-postasıdır. Teklif bildirimleri bu adrese gelecek.\n");
+    } catch (Throwable $e) {
+        // Yalnız yöneticiye: nedeni göster (şifre mesajlarda yer almaz)
+        error_log('[api] deneme e-postası: ' . $e->getMessage());
+        fail(422, 'mail_failed', 'E-posta gönderilemedi: ' . $e->getMessage());
     }
     send_json(200, ['sent' => true]);
 }

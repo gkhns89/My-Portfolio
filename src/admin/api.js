@@ -83,4 +83,10 @@ export const api = {
   saveQuoteSettings: async (settings, csrfToken) =>
     (await request("/quotes/settings", { method: "POST", body: settings, csrfToken })).data.settings,
   testQuoteMail: (csrfToken) => request("/quotes/test-mail", { method: "POST", body: {}, csrfToken }),
+
+  // Site ayarları > E-posta (public/api/lib/settings.php). Şifre hiçbir zaman geri dönmez.
+  mailSettings: async () => (await request("/settings/mail")).data.settings,
+  saveMailSettings: async (settings, csrfToken) =>
+    (await request("/settings/mail", { method: "POST", body: settings, csrfToken })).data,
+  testMailSettings: (to, csrfToken) => request("/settings/mail/test", { method: "POST", body: { to }, csrfToken }),
 };

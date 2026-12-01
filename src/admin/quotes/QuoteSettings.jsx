@@ -81,17 +81,14 @@ export default function QuoteSettings({ csrfToken, reportError }) {
       <ErrorList errors={errors} />
 
       <Panel title="Bildirimler" description="Teklif ilk kez açıldığında ve kabul edildiğinde e-posta gönderilir.">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextInput label="Bildirimlerin gideceği adres" type="email" value={draft.notifyEmail} onChange={set("notifyEmail")} />
-          <TextInput
-            label="Gönderen adres"
-            type="email"
-            value={draft.mailFrom}
-            onChange={set("mailFrom")}
-            placeholder="noreply@gokhan.codes"
-            hint="Alan adınıza ait bir adres olmalı; yoksa e-postalar spam'e düşebilir."
-          />
-        </div>
+        <TextInput label="Bildirimlerin gideceği adres" type="email" value={draft.notifyEmail} onChange={set("notifyEmail")} />
+        <p className="text-sm text-brand-charcoal dark:text-brand-slate">
+          Gönderen hesap (SMTP sunucusu, kullanıcı, şifre){" "}
+          <Link to="/admin/ayarlar" className="text-brand-deep underline dark:text-brand-sky">
+            Ayarlar › E-posta
+          </Link>{" "}
+          bölümünde.
+        </p>
         <button type="button" className={secondaryButton} onClick={testMail} disabled={dirty || !saved.notifyEmail}>
           Deneme e-postası gönder
         </button>
@@ -124,7 +121,7 @@ export default function QuoteSettings({ csrfToken, reportError }) {
         </div>
         <TextArea label="Garanti notu" value={draft.warrantyNote} onChange={set("warrantyNote")} rows={2} />
         <LinesField label="Genel koşullar" value={draft.terms ?? []} onChange={set("terms")} />
-        <LinesField label="Neden G.codes?" value={draft.whyUs ?? []} onChange={set("whyUs")} />
+        <LinesField label="Neden G.Codes?" value={draft.whyUs ?? []} onChange={set("whyUs")} />
       </Panel>
 
       <Panel title="Hazırlayan">

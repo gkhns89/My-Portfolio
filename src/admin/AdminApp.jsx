@@ -4,6 +4,7 @@ import { api } from "./api";
 import ContentEditor from "./ContentEditor";
 import LoginForm from "./LoginForm";
 import QuotesAdmin from "./quotes/QuotesAdmin";
+import SettingsPage from "./settings/SettingsPage";
 
 const navLink = ({ isActive }) =>
   `rounded-md px-3 py-1.5 text-sm font-semibold ${
@@ -16,7 +17,7 @@ export default function AdminApp() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Yönetim Paneli · G.codes";
+    document.title = "Yönetim Paneli · G.Codes";
     const robots = document.createElement("meta");
     robots.name = "robots";
     robots.content = "noindex, nofollow";
@@ -72,6 +73,9 @@ export default function AdminApp() {
                 <NavLink to="/admin/teklifler" className={navLink}>
                   Teklifler
                 </NavLink>
+                <NavLink to="/admin/ayarlar" className={navLink}>
+                  Ayarlar
+                </NavLink>
               </nav>
             )}
           </div>
@@ -109,6 +113,10 @@ export default function AdminApp() {
             <Route
               path="teklifler/*"
               element={<QuotesAdmin csrfToken={session.csrfToken} onUnauthorized={signedOut} />}
+            />
+            <Route
+              path="ayarlar"
+              element={<SettingsPage csrfToken={session.csrfToken} onUnauthorized={signedOut} />}
             />
             <Route path="*" element={<p>Sayfa bulunamadı.</p>} />
           </Routes>

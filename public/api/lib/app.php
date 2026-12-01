@@ -8,6 +8,8 @@ require __DIR__ . '/SchemaValidator.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/content.php';
 require __DIR__ . '/media.php';
+require __DIR__ . '/mailer.php';
+require __DIR__ . '/settings.php';
 require __DIR__ . '/quotes.php';
 
 send_security_headers();
@@ -60,6 +62,8 @@ try {
         '/login' => ['POST' => 'handle_login'],
         '/logout' => ['POST' => 'handle_logout'],
         '/media' => ['POST' => 'handle_upload'],
+        '/settings/mail' => ['GET' => 'handle_mail_settings_get', 'POST' => 'handle_mail_settings_save'],
+        '/settings/mail/test' => ['POST' => 'handle_mail_settings_test'],
     ];
 
     if (!isset($routes[$route])) {
