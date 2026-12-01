@@ -1,23 +1,46 @@
 import "./App.css";
 import "./index.css";
 import React, { Suspense, lazy, useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { toast, Slide, ToastContainer } from "react-toastify";
 
-// Ana sayfa component'leri
-import Header from "./Components/Header";
+// Ana sayfa bölümleri
 import Hero from "./Components/Hero";
 import Skills from "./Components/Skills";
 import Profile from "./Components/Profile";
 import Projects from "./Components/Projects";
-import Footer from "./Components/Footer";
-import Wave from "./Components/Wave";
+import SiteShell from "./Components/SiteShell";
 import { useContent } from "./content/ContentContext";
 
 // Yönetim paneli ayrı chunk: ziyaretçiler indirmez
 const AdminApp = lazy(() => import("./admin/AdminApp"));
 // Müşteri teklif sayfası (gizli link + kod)
 const QuotePage = lazy(() => import("./quotes/QuotePage"));
+// Blog (Markdown oluşturucu bu parçada; ana sayfa indirmez)
+const BlogIndexPage = lazy(() => import("./blog/BlogPages").then((m) => ({ default: m.BlogIndexPage })));
+const BlogPostPage = lazy(() => import("./blog/BlogPages").then((m) => ({ default: m.BlogPostPage })));
+
+// Sayfa değişince başa dön; "/#skills" gibi adreslerde ilgili bölüme kaydır
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+    // Bölüm (ör. içerik yüklenince) birkaç kare sonra oluşabilir
+    let tries = 0;
+    const timer = setInterval(() => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target || ++tries > 20) {
+        clearInterval(timer);
+        target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 50);
+    return () => clearInterval(timer);
+  }, [pathname, hash]);
+  return null;
+}
 
 // Ana sayfa component'i
 function HomePage({ darkMode, toggleDarkMode }) {
@@ -39,25 +62,11 @@ function HomePage({ darkMode, toggleDarkMode }) {
   }, [ui.welcomeToast]);
 
   return (
-    <>
-      <div className="w-full font-normal dark:text-[#ffffff] dark:bg-brand-night text-[#6B7280] duration-1000">
-        {/* Üst bant (Footer ile aynı ton) dalgayla içeriğe açılır; sayfa iki uçta aynı renkle kapanır */}
-        <div className="bg-brand-paper dark:bg-brand-abyss duration-1000">
-          {/* Ortak içerik kabı: geniş ekranlarda içerik yayılmasın (Footer da aynı genişlikte) */}
-          <div className="mx-auto max-w-6xl px-5 pb-8 sm:px-8 lg:pb-12">
-            <Header toggle={!darkMode} setToggle={toggleDarkMode} />
-            <Hero />
-          </div>
-        </div>
-        <Wave className="text-brand-paper dark:text-brand-abyss" />
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <Skills />
-          <Profile />
-          <Projects />
-        </div>
-      </div>
-      <Footer />
-    </>
+    <SiteShell darkMode={darkMode} toggleDarkMode={toggleDarkMode} band={<Hero />}>
+      <Skills />
+      <Profile />
+      <Projects />
+    </SiteShell>
   );
 }
 
@@ -103,6 +112,7 @@ function App() {
   return (
     <Router>
       <ToastContainer limit={1} transition={Slide} />
+      <ScrollManager />
       <Routes>
         {/* Ana sayfa */}
         <Route
@@ -110,6 +120,24 @@ function App() {
           element={<HomePage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />}
         />
         
+        {/* Blog */}
+        <Route
+          path="/blog"
+          element={
+            <Suspense fallback={null}>
+              <BlogIndexPage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/blog/:slug"
+          element={
+            <Suspense fallback={null}>
+              <BlogPostPage darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+            </Suspense>
+          }
+        />
+
         {/* Yönetim paneli */}
         <Route
           path="/admin/*"

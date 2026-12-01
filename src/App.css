@@ -58,7 +58,7 @@
 /* Başlıktaki E-Posta: çerçeveli ve 40px — dolu ana düğme hero'da; başlıkta ikinci bir
    parlak blok satırın ritmini bozuyordu (yükseklik ölçeği: logo 64 · düğme 40 · kontroller 32) */
 .hireButton {
-  @apply inline-flex h-10 items-center justify-center rounded-md border px-5 font-medium
+  @apply inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md border px-5 max-[359px]:px-4 font-medium
     border-brand-deep text-brand-deep hover:bg-brand-deep hover:text-white
     dark:border-brand-sky/70 dark:text-brand-ice dark:hover:bg-brand-sky dark:hover:text-brand-night
     duration-300;

@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useContent } from "../content/ContentContext";
 
 const LANGUAGE_NAMES = { tr: "Türkçe", en: "English" };
@@ -7,6 +7,7 @@ const Header = (props) => {
   const { content, locale, setLocale, ui } = useContent();
   const { toggle, setToggle } = props;
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const changeLanguage = (next) => {
     setLocale(next);
@@ -78,16 +79,26 @@ const Header = (props) => {
           </button>
         </div>
 
-        <ul className="order-3 md:order-2 w-full md:w-auto md:ml-auto flex items-center gap-6 md:gap-8 text-base font-medium">
+        <ul className="order-3 md:order-2 w-full md:w-auto md:ml-auto flex items-center gap-4 max-[359px]:gap-3 sm:gap-6 md:gap-8 text-[15px] max-[359px]:text-sm sm:text-base font-medium">
           <li>
-            <a className={navLink} href="#skills">
+            {/* Başka sayfadayken de ana sayfadaki bölüme gider (App.jsx ScrollManager kaydırır) */}
+            <Link className={navLink} to="/#skills">
               {ui.nav.skills}
-            </a>
+            </Link>
           </li>
           <li>
-            <a className={navLink} href="#projects">
+            <Link className={navLink} to="/#projects">
               {ui.nav.projects}
-            </a>
+            </Link>
+          </li>
+          <li>
+            <Link
+              className={pathname.startsWith("/blog") ? `${navLink} text-brand-deep dark:!text-white` : navLink}
+              to="/blog"
+              aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+            >
+              Blog
+            </Link>
           </li>
           <li className="ml-auto md:ml-0">
             <a className="hireButton" href={`mailto:${content.site.email}`}>

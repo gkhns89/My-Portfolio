@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Blog yazıları (Markdown) için tipografi: .prose */
+@plugin "@tailwindcss/typography";
 
 /* Tema düğmesi <html> üzerindeki .dark sınıfıyla çalışır */
 @custom-variant dark (&:where(.dark, .dark *));

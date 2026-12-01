@@ -2,11 +2,13 @@
 import Ajv2020 from "ajv/dist/2020";
 import quoteSchema from "../../quotes/quote.schema.json";
 import settingsSchema from "../../quotes/quote-settings.schema.json";
+import postSchema from "../../blog/post.schema.json";
 
 const ajv = new Ajv2020({ allErrors: true });
 const validators = {
   quote: ajv.compile(quoteSchema),
   settings: ajv.compile(settingsSchema),
+  post: ajv.compile(postSchema),
 };
 
 const FIELD_LABELS = {
@@ -50,6 +52,14 @@ const FIELD_LABELS = {
   validityDays: "Geçerlilik (gün)",
   notifyEmail: "Bildirim e-postası",
   mailFrom: "Gönderen adres",
+  slug: "Adres",
+  summary: "Özet",
+  body: "Metin",
+  cover: "Kapak görseli",
+  coverAlt: "Kapak açıklaması",
+  tags: "Etiketler",
+  tr: "Türkçe",
+  en: "İngilizce",
 };
 
 /** "/packages/0/sections/1/title" → "Paketler 1 › Bölümler 2 › Başlık" */
@@ -78,6 +88,8 @@ const message = (error) => {
     case "maxItems":
       return `en fazla ${error.params.limit} öğe`;
     case "pattern":
+      if (error.instancePath === "/slug") return "yalnız küçük harf, rakam ve tire (ör. gumruk-io-mimarisi)";
+      if (error.instancePath === "/cover") return "yüklenen görsel ya da https:// adresi olmalı";
       return error.instancePath.endsWith("email") || error.instancePath.endsWith("Email") || error.instancePath.endsWith("mailFrom")
         ? "geçerli bir e-posta adresi olmalı"
         : /web|website/.test(error.instancePath)
@@ -102,6 +114,22 @@ export const validate = (kind, value) => {
     if (seen.has(path)) continue;
     seen.add(path);
     errors.push({ path, label: describePath(path), message: message(error) });
+  }
+  return errors;
+};
+
+/** Blog yazısı: şema + yayın kuralları (sunucu da aynılarını uygular, lib/blog.php). */
+export const validatePost = (post) => {
+  const errors = validate("post", post);
+  const has = (map, locale) => Boolean(map?.[locale]?.trim());
+  const add = (path, message) => errors.push({ path, label: describePath(path), message });
+  if (post.status === "yayinda") {
+    if (!has(post.title, "tr")) add("/title/tr", "yayınlamak için gerekli");
+    if (!has(post.summary, "tr")) add("/summary/tr", "yayınlamak için gerekli");
+    if (!has(post.body, "tr")) add("/body/tr", "yayınlamak için gerekli");
+  }
+  if (has(post.title, "en") !== has(post.body, "en")) {
+    add(has(post.title, "en") ? "/body/en" : "/title/en", "İngilizce için başlık ve metin birlikte gerekli");
   }
   return errors;
 };

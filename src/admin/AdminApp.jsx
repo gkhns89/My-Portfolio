@@ -6,6 +6,7 @@ import ContentEditor from "./ContentEditor";
 import LoginForm from "./LoginForm";
 import QuotesAdmin from "./quotes/QuotesAdmin";
 import SettingsPage from "./settings/SettingsPage";
+import BlogAdmin from "./blog/BlogAdmin";
 
 const navLink = ({ isActive }) =>
   `rounded-md px-3 py-2 text-center text-sm font-semibold md:py-1.5 ${
@@ -75,13 +76,17 @@ export default function AdminApp() {
             {session.status === "in" && (
               <nav
                 aria-label="Bölümler"
-                className="order-3 grid w-full grid-cols-3 gap-1 rounded-lg bg-brand-paper p-1 dark:bg-brand-night md:order-2 md:flex md:w-auto md:bg-transparent md:p-0 md:dark:bg-transparent"
+                className="order-3 grid w-full grid-cols-4 gap-1 rounded-lg bg-brand-paper p-1 dark:bg-brand-night md:order-2 md:flex md:w-auto md:bg-transparent md:p-0 md:dark:bg-transparent"
               >
                 <NavLink to="/admin" end className={navLink}>
-                  Site içeriği
+                  <span className="sm:hidden">İçerik</span>
+                  <span className="hidden sm:inline">Site içeriği</span>
                 </NavLink>
                 <NavLink to="/admin/teklifler" className={navLink}>
                   Teklifler
+                </NavLink>
+                <NavLink to="/admin/blog" className={navLink}>
+                  Blog
                 </NavLink>
                 <NavLink to="/admin/ayarlar" className={navLink}>
                   Ayarlar
@@ -123,6 +128,10 @@ export default function AdminApp() {
               <Route
                 path="teklifler/*"
                 element={<QuotesAdmin csrfToken={session.csrfToken} onUnauthorized={signedOut} />}
+              />
+              <Route
+                path="blog/*"
+                element={<BlogAdmin csrfToken={session.csrfToken} onUnauthorized={signedOut} />}
               />
               <Route
                 path="ayarlar"

@@ -36,7 +36,7 @@
       },
       "footer": {
         "mailTitle": "Bana E-Posta Gönder!",
-        "blog": "Personal Blog"
+        "blog": "Blog"
       },
       "welcomeToast": "Sayfama Hoşgeldiniz!"
     },
@@ -59,8 +59,8 @@
         "site": "View Site"
       },
       "footer": {
-        "mailTitle": "Send E-Mail to Me!",
-        "blog": "Personal Blog"
+        "mailTitle": "Send me an email",
+        "blog": "Blog"
       },
       "welcomeToast": "Welcome to my page!"
     }

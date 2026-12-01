@@ -11,12 +11,23 @@ require __DIR__ . '/media.php';
 require __DIR__ . '/mailer.php';
 require __DIR__ . '/settings.php';
 require __DIR__ . '/quotes.php';
-
-send_security_headers();
+require __DIR__ . '/blog.php';
 
 try {
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+
+    // Kök .htaccess'ten gelen site sayfaları: dizine alınabilir olmalı (API'nin noindex başlığı yok)
+    if ($method === 'GET' || $method === 'HEAD') {
+        if (preg_match('#^/blog(?:/([a-z0-9]+(?:-[a-z0-9]+)*))?/?$#', $path, $page) === 1) {
+            handle_blog_page($page[1] ?? null);
+        }
+        if ($path === '/sitemap.xml') {
+            handle_sitemap();
+        }
+    }
+
+    send_security_headers();
     if (preg_match('#/api(/.*)?$#', $path, $match) !== 1) {
         fail(404, 'not_found', 'Bulunamadı.');
     }
@@ -41,6 +52,11 @@ try {
         '#^/q/([A-Za-z0-9]{22})$#' => ['GET' => 'handle_quote_view'],
         '#^/q/([A-Za-z0-9]{22})/unlock$#' => ['POST' => 'handle_quote_unlock'],
         '#^/q/([A-Za-z0-9]{22})/accept$#' => ['POST' => 'handle_quote_accept'],
+        '#^/posts$#' => ['GET' => 'handle_posts_list', 'POST' => 'handle_post_create'],
+        '#^/posts/(p_[a-f0-9]{12})$#' => ['GET' => 'handle_post_get', 'POST' => 'handle_post_update'],
+        '#^/posts/(p_[a-f0-9]{12})/delete$#' => ['POST' => 'handle_post_delete'],
+        '#^/blog$#' => ['GET' => 'handle_blog_list'],
+        '#^/blog/([a-z0-9]+(?:-[a-z0-9]+)*)$#' => ['GET' => 'handle_blog_post'],
     ];
     foreach ($patterns as $pattern => $handlers) {
         if (preg_match($pattern, $route, $args) === 1) {
@@ -50,7 +66,7 @@ try {
             ($handlers[$method])(...array_slice($args, 1));
         }
     }
-    if (preg_match('#^/(quotes|q)(/|$)#', $route) === 1) {
+    if (preg_match('#^/(quotes|q|posts|blog)(/|$)#', $route) === 1) {
         fail(404, 'not_found', 'Bulunamadı.');
     }
 

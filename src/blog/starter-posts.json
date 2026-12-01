@@ -1,0 +1,187 @@
+{
+  "posts": [
+    {
+      "slug": "gumruk-io-musavirlikler-icin-saas",
+      "date": "2026-11-10",
+      "title": {
+        "tr": "Gümrük müşavirlikleri için SaaS: Gümrük.io'yu nasıl kurguladım?"
+      },
+      "summary": {
+        "tr": "Excel tabloları, WhatsApp grupları ve kâğıt evrak arasında dağılan gümrük süreçlerini tek ekranda toplayan Gümrük.io'nun arkasındaki kararlar: modüller, çok firmalı yapı ve harita tabanlı takip."
+      },
+      "cover": "/images/projects/gumruk-io.webp",
+      "coverAlt": {
+        "tr": "Gümrük.io ana sayfası ve iş takip ekranı"
+      },
+      "tags": [
+        "SaaS",
+        "Spring Boot",
+        "React",
+        "MapLibre GL"
+      ],
+      "body": {
+        "tr": "Gümrük müşavirliği, dışarıdan bakıldığında beyanname vermekten ibaret görünür. İçeriden bakınca durum farklı: bir dosya için antrepo süreleri, kurye ile taşınan evraklar, limana yaklaşan konteynerler, firmaların verdiği vekaletler ve bunların hepsinin müşteriye düzenli raporlanması aynı anda takip edilir. Çoğu ofiste bu bilgi Excel tablolarına, WhatsApp gruplarına ve masadaki dosyalara dağılmış durumda.\n\n**Gümrük.io**'yu bu dağınıklığı tek bir ekrana toplamak için geliştirdim.\n\n## Önce iş akışı, sonra ekranlar\n\nİlk sürümü tasarlamadan önce bir dosyanın ofise girdiği andan kapandığı ana kadar hangi adımlardan geçtiğini çıkardım. Ortaya çıkan modüller doğrudan bu akıştan geldi:\n\n- **Beyanname ve antrepo takibi:** Dosyanın hangi aşamada olduğu, antrepoda ne kadar süredir beklediği ve yaklaşan süreler.\n- **Kurye evrak seferleri:** Hangi evrakın kimde olduğu ve hangi seferle nereye gittiği.\n- **G-Radar:** Konteyner ve konşimentoların harita üzerinde canlı takibi.\n- **Vekaletler:** Hangi firmanın vekaletinin ne zaman bittiği.\n- **Raporlama:** Müşteriye ve ofis yönetimine düzenli özetler.\n\nEkranları bu adımların etrafında kurmak, kullanıcıların sistemi \"yeni bir program\" gibi değil, zaten yaptıkları işin düzenli hali gibi görmesini sağladı.\n\n## Çok firmalı (multi-tenant) yapı\n\nGümrük.io tek bir ofis için değil, birçok müşavirlik firmasının aynı platformu kullanacağı şekilde tasarlandı. Bu yüzden en baştan şu kurallar netti:\n\n1. Her firmanın verisi diğerlerinden kesin olarak ayrılır; her sorgu firma bağlamında çalışır.\n2. Yetkiler rol bazlıdır: ofis yöneticisi, operasyon personeli ve kurye aynı ekranları görmez.\n3. Abonelik ve kullanım sınırları uygulamanın parçasıdır, sonradan eklenen bir yama değil.\n\nBu kararları baştan vermek, yeni bir firmayı sisteme almayı kolaylaştırıyor.\n\n## Teknoloji seçimleri\n\nArka uçta **Java 21 ve Spring Boot**, veritabanında **MySQL** kullandım. Uzun yaşayacak, çok kullanıcılı bir iş uygulamasında olgun bir ekosistem ve öngörülebilir performans benim için hızlı prototiplemeden daha önemliydi.\n\nÖn yüz **React 19** ve **Tailwind CSS** ile yazıldı. Harita tarafında **MapLibre GL**'i seçtim: açık kaynak, vektör tabanlı ve kullanım başına ücret ya da anahtar bağımlılığı getirmiyor.\n\n## Yol boyunca öğrendiklerim\n\n- **Alan bilgisi her şeyden önce gelir.** Bir kavramın (\"konşimento\", \"antrepo süresi\") ofiste tam olarak ne anlama geldiğini öğrenmeden yazılan ekran, ne kadar güzel olursa olsun kullanılmıyor.\n- **Bildirim, rapordan değerlidir.** Kullanıcılar her gün rapor açmak istemiyor; süresi dolmak üzere olan bir dosyayı zamanında haber vermek çok daha fazla işe yarıyor.\n- **Basit başla, ölç, sonra genişlet.** Her modül önce en dar haliyle yayına alındı; kullanım arttıkça ayrıntı eklendi.\n\nGümrük.io'yu [gumruk.io](https://gumruk.io) adresinden inceleyebilirsiniz. Benzer bir sektörel SaaS fikriniz varsa konuşmaktan memnuniyet duyarım."
+      }
+    },
+    {
+      "slug": "mesaim-wifi-ile-otomatik-giris-cikis",
+      "date": "2026-11-20",
+      "title": {
+        "tr": "Wi-Fi ile kendiliğinden giriş-çıkış: Mesaim'de konumu neden sunucuda doğruluyoruz?"
+      },
+      "summary": {
+        "tr": "Çalışan giriş-çıkışını kart okuyucu ya da manuel butonla değil, ofis ağıyla kendiliğinden tanıyan Mesaim'in tasarım kararları: PWA, küçük bir ağ ajanı ve sunucu tarafında konum doğrulaması."
+      },
+      "cover": "/images/projects/mesaim.webp",
+      "coverAlt": {
+        "tr": "Mesaim yönetici paneli ve telefondaki uygulama ekranı"
+      },
+      "tags": [
+        "SaaS",
+        "PWA",
+        "Spring Boot",
+        "Multi-tenant"
+      ],
+      "body": {
+        "tr": "Küçük ve orta ölçekli firmalarda puantaj çoğu zaman ay sonunda yaşanan bir krizdir: giriş-çıkış saatleri bir yerde, izinler başka bir yerde, sahadaki görevler ise kimsenin tam bilmediği bir yerdedir. **Mesaim**'i bu bilgileri tek yerde toplamak için geliştirdim: giriş-çıkış, izin, saha görevi ve aylık puantaj aynı sistemde.\n\nBu yazıda en çok soru aldığım konuya odaklanacağım: giriş-çıkışın **kendiliğinden** kaydedilmesi.\n\n## Neden butona basmak yetmiyor?\n\nTelefondan \"İşe başla\" butonuna basmak kolaydır; ama iki sorunu var:\n\n- İnsanlar unutur. Unutulan her kayıt ay sonunda elle düzeltme demektir.\n- Yalnızca telefonun bildirdiği konuma güvenmek zayıftır; konum bilgisi cihaz tarafında değiştirilebilir.\n\nBu yüzden hedef, çalışan ofise geldiğinde hiçbir şey yapmadan kaydın oluşması ve bu kaydın güvenilir olmasıydı.\n\n## Ofis ağı: küçük bir ajan\n\nMesaim'de ofise kurulan küçük bir **ağ ajanı**, çalışanları şirketin Wi-Fi ağı üzerinden kendiliğinden tanır. Çalışan ofise gelip ağa bağlandığında kaydı için ayrıca bir şey yapması gerekmez.\n\nBurada önemli karar şu oldu: **son sözü telefon değil, sunucu söylüyor.** Telefondan gelen bilgi tek başına kabul edilmiyor; konum doğrulaması sunucu tarafında yapılıyor. Böylece hem unutma sorunu azalıyor hem de kayıtlar kolayca değiştirilemiyor.\n\n## Uygulama mağazası yerine PWA\n\nÇalışan tarafı, telefona kurulan bir **web uygulaması (PWA)** olarak çalışıyor. Bu tercihin birkaç pratik faydası oldu:\n\n1. Mağaza onayı ve sürüm bekleme yok; güncelleme yayına alındığı an herkese ulaşıyor.\n2. Android ve iOS için tek kod tabanı.\n3. Kurulum, bir bağlantıya dokunup \"Ana ekrana ekle\" demek kadar basit.\n\n## Çok firmalı yapı\n\nMesaim de bir SaaS olarak birçok firmanın aynı altyapıyı kullanacağı şekilde tasarlandı. Her firmanın verisi ayrı; yönetici ve çalışan rolleri farklı ekranlar görüyor. Arka uçta **Spring Boot ve Java 21**, veritabanında **MySQL** kullanıyorum.\n\n## Mahremiyet\n\nKonum ve ağ bilgisi hassas veridir. Bu yüzden sistemin yalnızca iş için gereken bilgiyi tutması, çalışanların kendi kayıtlarını görebilmesi ve firmaların bu süreci çalışanlarına açıkça anlatması tasarımın parçası. Teknik olarak mümkün olan her şeyi toplamak, iyi bir ürün için doğru hedef değil.\n\nMesaim hakkında bilgi almak ya da firmanızda denemek isterseniz bana e-postayla ulaşabilirsiniz."
+      }
+    },
+    {
+      "slug": "erp-verisini-disari-acmadan-magazalara-tasimak",
+      "date": "2026-12-01",
+      "title": {
+        "tr": "ERP verisini dışarı açmadan mağazalara taşımak: bir perakende zinciri için üç uygulama"
+      },
+      "summary": {
+        "tr": "Mikro ERP kullanan çok mağazalı bir elektrik ve aydınlatma malzemeleri zinciri için yönetim raporları, mağaza tabletleri ve açık sipariş panosu — ERP sunucusunu internete açmadan."
+      },
+      "cover": "/images/projects/erp-entegrasyonlari.webp",
+      "coverAlt": {
+        "tr": "Örnek verilerle rapor paneli ve açık sipariş panosu"
+      },
+      "tags": [
+        "Entegrasyon",
+        "ERP",
+        ".NET",
+        "Spring Boot"
+      ],
+      "body": {
+        "tr": "Çok mağazalı perakendecilerde verinin asıl kaynağı genellikle ERP'dir: stok, fiyat, satış ve siparişlerin hepsi oradadır. Sorun, bu verinin ihtiyaç duyulan yere — yöneticinin telefonuna, mağazadaki tablete, depodaki ekrana — güvenli ve hızlı ulaşmamasıdır.\n\nMikro ERP kullanan, elektrik ve aydınlatma malzemeleri satan çok mağazalı bir perakende zinciri için bu problemi çözen üç uygulama geliştirdim.\n\n## Kural: ERP sunucusu internete açılmaz\n\nEn kritik karar mimariydi. En kolay yol, ERP veritabanını dışarıdan erişilebilir yapıp uygulamaları doğrudan ona bağlamaktı. Bunu bilinçli olarak yapmadım.\n\nBunun yerine firmanın kendi ağında çalışan bir **aktarım ajanı** kurdum. Ajan, gereken veriyi ERP'den okuyup dışarıdaki sunucuya kendisi gönderiyor. Bağlantı her zaman içeriden dışarıya kuruluyor; ERP sunucusunda dışarıya açık bir kapı yok. Böylece:\n\n- Saldırı yüzeyi küçülüyor,\n- Uygulamalar ERP'nin yoğunluğundan etkilenmiyor,\n- ERP'ye her ekran için ayrı ayrı bağlanılmıyor; veri tek bir yoldan, kontrollü şekilde akıyor.\n\n## 1. Yönetim raporları paneli\n\nYöneticiler için satış, stok ve mağaza performansını özetleyen bir panel. Amaç \"her şeyi gösteren\" bir ekran değil, her sabah sorulan birkaç soruya hızlı cevap vermekti: Dün ne sattık? Hangi ürün azalıyor? Hangi mağaza geride?\n\n## 2. Mağaza tabletleri\n\nMağazalardaki tabletlerde **barkod okutularak fiyat** anında sorgulanabiliyor. Tablet boşta kaldığında güncel kampanyaları gösteren bir ekrana dönüşüyor. Fiyatlar ERP'den geldiği için tabletteki bilgi ile kasadaki bilgi aynı kalıyor.\n\n## 3. Açık sipariş panosu\n\nBekleyen siparişlerin tek bir panoda görülmesini sağlayan ekran. Hangi siparişin hangi aşamada olduğu, ilgili herkes için görünür hale geldi.\n\n## Teknoloji\n\nProjede ihtiyaca göre farklı araçlar kullandım: **.NET 8**, **Spring Boot (Kotlin)** ve **PHP 8.2**; veri tarafında **SQL Server** ve **MySQL**. Her parçayı bakımı yapılabilir, kanıtlanmış teknolojilerle tutmaya özen gösterdim.\n\n## Öğrendiklerim\n\n- **Güvenlik, mimarinin ilk satırıdır.** Sonradan eklenen güvenlik önlemleri, baştan doğru kurulan bir veri akışının yerini tutmuyor.\n- **Ekranlar sahada tasarlanır.** Mağazada kullanılan bir ekranın yazı boyutundan buton yerine kadar birçok karar, gerçek kullanımı gördükten sonra netleşiyor.\n\n*Not: Görsellerdeki firma adı ve veriler örnektir.*\n\nERP'nizdeki veriyi ekiplerinize güvenle ulaştırmak istiyorsanız birlikte değerlendirebiliriz."
+      }
+    },
+    {
+      "slug": "medosa-kurumsal-site-ssr",
+      "date": "2026-12-01",
+      "title": {
+        "tr": "Kurumsal sitede neden sunucu tarafında render? Medosa'nın yeniden yapımı"
+      },
+      "summary": {
+        "tr": "1989'dan beri hizmet veren bir gümrük müşavirliği için hizmetleri, sektörel haber akışını ve e-uygulamaları bir araya getiren kurumsal site: TanStack Start ile SSR, PostgreSQL ve kendi sunucusunda çalışan bir yapı."
+      },
+      "cover": "/images/projects/medosa.webp",
+      "coverAlt": {
+        "tr": "Medosa Gümrük Müşavirliği kurumsal sitesinin ana sayfası"
+      },
+      "tags": [
+        "Kurumsal site",
+        "SSR",
+        "React",
+        "PostgreSQL"
+      ],
+      "body": {
+        "tr": "Kurumsal bir site çoğu zaman \"birkaç sayfa ve bir iletişim formu\" olarak düşünülür. **Medosa Gümrük Müşavirliği** için durum biraz farklıydı: 1989'dan beri hizmet veren firmanın sitesi, hizmetleri anlatmanın yanında güncel bir sektörel haber akışı, müşterilerin kullandığı e-uygulamalar ve birden fazla iletişim formu barındırmalıydı.\n\n## Neden sunucu tarafında render (SSR)?\n\nSitenin önemli bir kısmı sürekli güncellenen içerikten oluşuyor. Bu içeriğin hem arama motorlarında hem de sosyal medyada paylaşıldığında doğru görünmesi gerekiyor. Tamamen tarayıcıda çizilen bir uygulamada ilk açılışta boş bir sayfa gelir ve içerik sonradan yüklenir; arama motorları ve bağlantı önizlemeleri için bu ideal değildir.\n\nBu yüzden siteyi **TanStack Start** ile sunucu tarafında render edilen (SSR) bir **React** uygulaması olarak kurdum:\n\n- Sayfa, içeriği hazır şekilde sunucudan gelir; ziyaretçi ilk anda metni görür.\n- Arama motorları ve paylaşım önizlemeleri sayfanın gerçek içeriğini okur.\n- Tarayıcıya geldikten sonra uygulama etkileşimli hale gelir; sayfalar arası geçiş hızlıdır.\n\n## Veri tarafı\n\nİçerik **PostgreSQL** üzerinde tutuluyor; veritabanı erişimi için **Drizzle ORM** kullandım. Drizzle'ın tip güvenli sorguları, şema değiştikçe hataların derleme aşamasında yakalanmasını sağlıyor. Uygulama **Node.js** ile firmanın kendi sunucusunda çalışıyor; barındırma tarafında da tam kontrol firmada.\n\n## Haber akışı ve e-uygulamalar\n\nGümrük sektöründe mevzuat ve duyurular sık değişiyor. Haber akışı, ziyaretçinin sitede güncel bilgi bulmasını ve firmanın sektördeki uzmanlığını göstermesini sağlıyor. E-uygulamalar bölümü ise müşterilerin sık kullandığı araçlara siteden doğrudan ulaşmasını kolaylaştırıyor.\n\n## Öğrendiklerim\n\n- **Kurumsal site de bir üründür.** Düzenli güncellenen içerik, bakım ve performans, ilk tasarım kadar önemli.\n- **Doğru render stratejisi sayfaya göre seçilir.** İçerik ağırlıklı sayfalarda SSR, uygulama benzeri ekranlarda istemci tarafı render daha uygun olabiliyor.\n\nSiteyi [medosa.com.tr](https://www.medosa.com.tr) adresinden inceleyebilirsiniz."
+      }
+    },
+    {
+      "slug": "yildirim-tibbi-iki-dilli-site-laravel-filament",
+      "date": "2026-12-01",
+      "title": {
+        "tr": "İki dilli kurumsal site ve kolay içerik yönetimi: Yıldırım Tıbbi için Laravel + Filament"
+      },
+      "summary": {
+        "tr": "Hastanelere medikal gaz sistemleri kuran bir firmanın TR/EN kurumsal sitesi: proje referansları, ürün kataloğu ve bilgi merkezi; tüm içerik Filament tabanlı yönetim panelinden."
+      },
+      "cover": "/images/projects/yildirim-tibbi.webp",
+      "coverAlt": {
+        "tr": "Yıldırım Tıbbi Cihazlar kurumsal sitesinin ana sayfası"
+      },
+      "tags": [
+        "Kurumsal site",
+        "Laravel",
+        "Filament",
+        "Çok dilli"
+      ],
+      "body": {
+        "tr": "**Yıldırım Tıbbi Cihazlar**, hastanelere medikal gaz sistemleri kuran bir firma. Böyle bir firmanın sitesinden beklenen, hem Türkiye'deki hem de yurt dışındaki muhataplarına güven vermesi: yapılan projeleri, ürünleri ve teknik bilgiyi düzenli ve iki dilde sunması.\n\n## Beklentiler\n\nProjenin başında üç ihtiyaç netti:\n\n1. **Türkçe ve İngilizce** tam içerik: menüden ürün açıklamalarına kadar her şey iki dilde.\n2. **Proje referansları, ürün kataloğu ve bilgi merkezi** gibi farklı içerik türleri.\n3. Firmanın içeriği **kendisinin yönetebilmesi**; her güncelleme için bir geliştiriciye ihtiyaç duymaması.\n\n## Neden Laravel + Filament?\n\nSiteyi **Laravel 13** ve **PHP 8.4** ile, yönetim panelini **Filament 5** ile kurdum. Filament, içerik türlerini (proje, ürün, kategori, bilgi merkezi yazısı) tanımladığınızda bunlar için kullanışlı yönetim ekranlarını hızlıca oluşturmanızı sağlıyor. Böylece zamanın büyük kısmı panel kodu yazmaya değil, içerik yapısını doğru kurmaya ve ön yüzü tasarlamaya gitti.\n\nÖn yüzde **Tailwind CSS 4** kullandım; tasarım sistemi bileşenlerle tutarlı kaldı ve mobil görünüm baştan düşünüldü.\n\n## İki dilli içerik\n\nÇok dilli sitelerde en sık yaşanan sorun, bir dilin zamanla geride kalmasıdır: Türkçe güncellenir, İngilizce eski haliyle kalır. Bunu önlemenin yolu, çeviriyi sonradan eklenen bir iş olarak değil, içeriğin doğal bir parçası olarak ele almak. Bu projede her içerik iki dilde birlikte girilecek şekilde kurgulandı; böylece yeni bir proje ya da ürün eklendiğinde iki dil birlikte güncel kalıyor.\n\n## Öğrendiklerim\n\n- **Yönetim paneli, sitenin ömrünü belirler.** Kolay güncellenen bir site güncel kalır; zor güncellenen bir site birkaç ay içinde eskir.\n- **İçerik yapısı, tasarımdan önce gelir.** Proje, ürün ve bilgi merkezi içeriklerinin hangi alanlardan oluşacağını en başta netleştirmek, sonradan yapılan değişiklikleri büyük ölçüde azalttı.\n\nSiteyi [yildirimtibbi.com](https://yildirimtibbi.com) adresinden inceleyebilirsiniz."
+      }
+    },
+    {
+      "slug": "garagetrack-cevrimdisi-masaustu-dukkan-yazilimi",
+      "date": "2026-12-01",
+      "title": {
+        "tr": "İnternet olmasa da çalışan dükkân yazılımı: GarageTrack'i neden masaüstü uygulama yaptım?"
+      },
+      "summary": {
+        "tr": "Oto aksesuar ve ses sistemi dükkânları için stok, satış, cari, kasa, iş emri, barkod etiketi ve garanti takibini çevrimdışı yapan masaüstü uygulaması: .NET 10, WPF ve SQLite ile."
+      },
+      "cover": "/images/projects/garagetrack.webp",
+      "coverAlt": {
+        "tr": "GarageTrack ana ekranı (örnek verilerle)"
+      },
+      "tags": [
+        "Masaüstü",
+        ".NET",
+        "WPF",
+        "SQLite"
+      ],
+      "body": {
+        "tr": "Bugün yeni bir iş yazılımı denince akla ilk gelen bulut tabanlı bir web uygulaması. **GarageTrack**'te bilinçli olarak farklı bir yol seçtim: oto aksesuar ve ses sistemi dükkânları için **çevrimdışı çalışan bir masaüstü uygulaması**.\n\n## Neden masaüstü?\n\nBir dükkânın günü, internet bağlantısının iyi olup olmamasına göre durmamalı. Kasada satış yapılırken, araç teslim edilirken ya da barkod etiketi basılırken bağlantının kopması işi aksatmamalı. GarageTrack'te bütün veri dükkândaki bilgisayarda, yerel bir veritabanında tutuluyor; uygulama internet olmadan da eksiksiz çalışıyor.\n\n## Neleri kapsıyor?\n\n- **Stok ve satış:** Ürünler, giriş-çıkışlar ve satışlar.\n- **Cari hesaplar ve kasa:** Müşteri ve tedarikçi bakiyeleri, günlük kasa hareketleri.\n- **Araç iş emirleri:** Gelen aracın, yapılacak işin ve kullanılan malzemenin kaydı.\n- **Barkod etiketi:** Ürünler için etiket basımı.\n- **Garanti takibi:** Hangi ürünün garantisinin ne zaman bittiği.\n\n## Teknoloji\n\nUygulamayı **.NET 10** ve **WPF** ile, **MVVM** mimarisinde geliştirdim. Veriler **SQLite** veritabanında, erişim **EF Core** ile. SQLite, kurulum gerektirmeyen tek dosyalık yapısıyla küçük işletmeler için ideal: yedeklemek, o dosyayı kopyalamak kadar kolay.\n\n## Lisans ve otomatik güncelleme\n\nMasaüstü yazılımın klasik sorunu, kullanıcıların eski sürümde kalmasıdır. GarageTrack'e **otomatik güncelleme** ekledim: yeni sürüm yayınlandığında uygulama bunu kendisi algılayıp kuruyor. **Lisanslama** da uygulamanın parçası. Sürümler GitHub'daki [garage-track-releases](https://github.com/gkhns89/garage-track-releases) deposu üzerinden dağıtılıyor.\n\n## Öğrendiklerim\n\n- **\"Bulut her zaman doğru cevap\" değildir.** Kullanıcının ortamı (bağlantı, donanım, alışkanlıklar) teknoloji seçimini belirlemeli.\n- **Yerel veri, yedek sorumluluğu getirir.** Çevrimdışı çalışmanın karşılığı, kullanıcıya kolay ve düzenli yedek alma imkânı sunmak.\n\n*Not: Görseldeki veriler örnektir.*"
+      }
+    },
+    {
+      "slug": "video-rotator-instagram-chrome-eklentisi",
+      "date": "2026-12-01",
+      "title": {
+        "tr": "Küçük bir soruna küçük bir çözüm: Video Rotator for Instagram"
+      },
+      "summary": {
+        "tr": "Instagram'da yan çekilmiş videoları masaüstünde tek tıkla döndürüp yatay izlemeyi sağlayan Chrome eklentisi; hiçbir veri toplamadan ve ek izin istemeden."
+      },
+      "cover": "/images/projects/video-rotator.webp",
+      "coverAlt": {
+        "tr": "Video Rotator for Instagram eklentisi"
+      },
+      "tags": [
+        "Chrome eklentisi",
+        "JavaScript",
+        "Manifest V3",
+        "Gizlilik"
+      ],
+      "body": {
+        "tr": "Bazı projeler büyük bir planla değil, can sıkan küçük bir sorunla başlar. Instagram'da yan çekilmiş bir videoyu masaüstünde izlemeye çalıştıysanız ne demek istediğimi bilirsiniz: telefonda cihazı çevirirsiniz, ama bilgisayarda başınızı yana eğmekten başka çare yok.\n\n**Video Rotator for Instagram** bu yüzden doğdu: videoyu tek tıkla döndürüp yatay izlemeyi sağlayan bir Chrome eklentisi.\n\n## Tasarım ilkesi: az şey yap, iyi yap\n\nEklentiyi tasarlarken en önemli kural, kapsamı dar tutmaktı:\n\n- Tek bir iş yapıyor: videoyu döndürmek.\n- **Hiçbir veri toplamıyor.** Ne izlediğiniz, ne de hesabınız hakkında bir bilgi bir yere gönderilmiyor.\n- **Ek izin istemiyor.** Tarayıcı eklentilerinde geniş izinler ciddi bir güvenlik riski; bu eklenti yalnızca işi için gerekeni kullanıyor.\n\n## Teknik taraf\n\nEklenti saf **JavaScript** ile ve Chrome'un güncel eklenti altyapısı **Manifest V3** ile yazıldı. Instagram'ın sayfa yapısı sık değiştiği için eklentinin, sayfadaki video öğelerini sağlam bir şekilde bulması ve döndürme işlemini sayfanın geri kalanını bozmadan yapması gerekiyordu.\n\n## Yayın\n\nEklenti [Chrome Web Mağazası](https://chromewebstore.google.com/detail/video-rotator-for-instagr/lggajcapalmcifkfekhpddbldfdgfomj)'nda yayında; kaynak kodu da [GitHub](https://github.com/gkhns89/insta-rotate)'da açık. Kodun açık olması, \"veri toplamıyor\" sözünün herkes tarafından doğrulanabilmesini sağlıyor.\n\n## Öğrendiklerim\n\n- **Küçük ürünler de gerçek ürünlerdir.** Mağaza süreçleri, açıklamalar, gizlilik beyanı ve kullanıcı geri bildirimleri büyük projelerdeki kadar özen istiyor.\n- **Güven, izinlerle kazanılır.** Kullanıcılar, gereğinden fazla izin istemeyen araçlara daha kolay güveniyor."
+      }
+    },
+    {
+      "slug": "wordpress-ile-ozel-tasarim-kurumsal-siteler",
+      "date": "2026-12-01",
+      "title": {
+        "tr": "Hazır tema yerine özel tasarım: WordPress ile S.S. Motaş ve Cozido Burger"
+      },
+      "summary": {
+        "tr": "Bir nakliye kooperatifi ve bir gurme burger restoranı için WordPress üzerinde özel tasarımla geliştirilen iki tanıtım sitesinden notlar: içerik yönetimi kolay, görünüşü markaya özel."
+      },
+      "cover": "/images/projects/ss-motas.webp",
+      "coverAlt": {
+        "tr": "S.S. Motaş kurumsal sitesinin ana sayfası"
+      },
+      "tags": [
+        "WordPress",
+        "Kurumsal site",
+        "Tasarım"
+      ],
+      "body": {
+        "tr": "Her işletmenin özel bir yazılıma ihtiyacı yoktur. Çoğu küçük işletme için doğru çözüm; kendini iyi anlatan, mobilde düzgün görünen ve içeriğini kolayca güncelleyebildiği bir sitedir. Bu ihtiyaç için hâlâ en pratik araçlardan biri **WordPress**.\n\nBu yazıda WordPress üzerinde **özel tasarımla** geliştirdiğim iki projeden söz edeceğim.\n\n## S.S. Motaş: güven veren bir kurumsal site\n\n**S.S. Çatalca Motorlu Taşıyıcılar Kooperatifi**, yurtiçi nakliye hizmeti veren bir kooperatif. Sitenin görevi net: hizmetleri sade bir dille anlatmak ve iletişim bilgilerine hızlıca ulaştırmak. Nakliye gibi güvenin öne çıktığı bir sektörde, karmaşık animasyonlardan çok okunabilirlik ve hızlı erişim önemli.\n\n## Cozido Burger: iştah açan bir tanıtım sitesi\n\n**Cozido Burger** bir gurme burger restoranı. Bu sitede öncelik görsellik ve menüydü: ziyaretçinin menüyü kolayca görmesi ve şube bilgilerine hızla ulaşması.\n\n## Neden hazır tema değil?\n\nHazır temalar hızlı başlangıç sağlar, ama genellikle iki sorun getirir: marka herkesinkine benzer görünür ve kullanılmayan onlarca özellik siteyi ağırlaştırır. Her iki projede de tasarımı markaya göre sıfırdan kurguladım ve sayfaları **Visual Composer** ile oluşturdum. Böylece:\n\n- Görünüş markaya özel oldu,\n- Metinler ve görseller WordPress panelinden güncellenebilir kaldı,\n- Gerektiğinde **HTML ve PHP** ile özel bölümler eklenebildi.\n\n## Öğrendiklerim\n\n- **Doğru araç, en yeni araç değildir.** Küçük bir işletme için bakımı kolay ve yaygın bir platform, özel geliştirilmiş bir sistemden daha uzun ömürlü olabilir.\n- **Bakım da işin parçasıdır.** WordPress sitelerinde güncellemeler, yedekler ve güvenlik düzenli takip edilmediğinde en iyi tasarım bile kısa sürede sorun çıkarabilir.\n\nS.S. Motaş'ın sitesini [ssmotas.com](https://www.ssmotas.com) adresinden inceleyebilirsiniz."
+      }
+    }
+  ]
+}

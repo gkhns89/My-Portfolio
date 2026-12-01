@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { useContent } from "../content/ContentContext";
 import Wave from "./Wave";
 
@@ -32,18 +33,16 @@ const Footer = () => {
               </a>
             </div>
             <div className="flex gap-5 text-[18px] leading-[150%] font-medium max-[640px]:flex-col max-[640px]:gap-2">
-              <a href={site.links.blog}>
-                <span className="text-[#1F2937] dark:text-brand-ice">
-                  {ui.footer.blog}
-                </span>
-              </a>
+              <Link to="/blog" className="text-[#1F2937] dark:text-brand-ice">
+                Blog
+              </Link>
               <a
                 className="text-brand-charcoal dark:text-[#c9d6db]"
                 href={site.links.github}
                 target="_blank"
                 rel="noreferrer"
               >
-                Github
+                GitHub
               </a>
               <a
                 className="text-brand-deep dark:text-brand-sky"
@@ -51,7 +50,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                Linkedin
+                LinkedIn
               </a>
             </div>
           </div>

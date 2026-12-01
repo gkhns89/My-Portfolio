@@ -87,6 +87,15 @@ export const api = {
     (await request("/quotes/settings", { method: "POST", body: settings, csrfToken })).data.settings,
   testQuoteMail: (csrfToken) => request("/quotes/test-mail", { method: "POST", body: {}, csrfToken }),
 
+  // Blog yazıları (public/api/lib/blog.php)
+  posts: async () => (await request("/posts")).data.items,
+  // data verilirse (hazır taslak) o içerikle taslak oluşturur
+  createPost: async (csrfToken, data) =>
+    (await request("/posts", { method: "POST", body: data ? { data } : {}, csrfToken })).data.post,
+  getPost: async (id) => (await request(`/posts/${id}`)).data.post,
+  savePost: async (id, data, csrfToken) => (await request(`/posts/${id}`, { method: "POST", body: data, csrfToken })).data.post,
+  deletePost: (id, csrfToken) => request(`/posts/${id}/delete`, { method: "POST", body: {}, csrfToken }),
+
   // Site ayarları > E-posta (public/api/lib/settings.php). Şifre hiçbir zaman geri dönmez.
   mailSettings: async () => (await request("/settings/mail")).data.settings,
   saveMailSettings: async (settings, csrfToken) =>

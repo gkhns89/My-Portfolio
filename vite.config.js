@@ -9,6 +9,7 @@ const API_FILES = {
   "api/quote.schema.json": "src/quotes/quote.schema.json",
   "api/quote-settings.schema.json": "src/quotes/quote-settings.schema.json",
   "api/quote-defaults.json": "src/quotes/quote-defaults.json",
+  "api/post.schema.json": "src/blog/post.schema.json",
 };
 const emitContentSchema = () => ({
   name: "emit-api-schemas",
